@@ -1,0 +1,2283 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#fbf1ed">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <title>청담샵 모바일 - 프리미엄 메이크업 살롱</title>
+
+    <!-- Tailwind CSS CDN -->
+    <meta name="description" content="손님 사연을 듣고 메이크업, 헤어, 옷을 맞춰 주는 살롱 게임">
+    <meta property="og:title" content="청담샵">
+    <meta property="og:description" content="손님 사연을 듣고 메이크업, 헤어, 옷을 맞춰 주는 살롱 게임">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" type="image/png" href="icon-192.png">
+    <link rel="apple-touch-icon" href="icon-192.png">
+    <link rel="stylesheet" href="tailwind.css">
+    <!-- 한글 웹폰트 (Noto Sans KR & 제목용 Jua) -->
+
+    <style>
+        @font-face { font-family: 'Jua'; src: url('jua.woff2') format('woff2'); font-display: swap; }
+        @font-face { font-family: 'Noto Sans KR'; font-weight: 500; src: url('sans-500.woff2') format('woff2'); font-display: swap; }
+        @font-face { font-family: 'Noto Sans KR'; font-weight: 700; src: url('sans-700.woff2') format('woff2'); font-display: swap; }
+        @font-face { font-family: 'Noto Sans KR'; font-weight: 900; src: url('sans-900.woff2') format('woff2'); font-display: swap; }
+        /* 모바일 앱 전역 리셋 및 터치 최적화 */
+        * {
+            -webkit-tap-highlight-color: transparent;
+            box-sizing: border-box;
+        }
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100vh;
+            height: 100dvh;
+            overflow: hidden;
+            font-family: 'Noto Sans KR', sans-serif;
+            touch-action: manipulation;
+            user-select: none;
+            -webkit-user-select: none;
+            /* 데스크톱/태블릿 프리뷰 시 은은한 샵 배경 */
+            background:
+                radial-gradient(ellipse 80% 45% at 50% 0%, rgba(255, 247, 224, 0.9) 0%, rgba(244, 219, 211, 0.45) 55%, #e8d2c8 100%);
+        }
+        .title-font {
+            font-family: 'Jua', 'Noto Sans KR', sans-serif;
+        }
+        /* 모바일 앱 셸 (뷰티 샵 스트라이프 벽면 + 하단 웨인스코팅) */
+        .salon-app-shell {
+            background:
+                radial-gradient(circle at 50% 24%, rgba(255, 245, 214, 0.8) 0%, rgba(255, 232, 224, 0.16) 58%, transparent 78%),
+                linear-gradient(180deg, rgba(255,255,255,0.16) 0%, rgba(255,255,255,0.16) 62%, #ebd6cc 62%, #e4cabf 100%),
+                repeating-linear-gradient(90deg, #fcf4f0 0px, #fcf4f0 20px, #f5e3dc 20px, #f5e3dc 40px);
+            height: 100vh;
+            height: 100dvh;
+        }
+        /* 할리우드 조명 거울 전구 */
+        .vanity-bulb {
+            border-radius: 9999px;
+            transition: background 0.35s ease, box-shadow 0.35s ease;
+            animation: bulbPulse 2.8s ease-in-out infinite alternate;
+        }
+        @keyframes bulbPulse {
+            0% { filter: brightness(0.95); }
+            100% { filter: brightness(1.14); }
+        }
+        .celebrate-bulbs .vanity-bulb {
+            animation: bulbCelebrate 0.6s ease-in-out infinite alternate;
+        }
+        @keyframes bulbCelebrate {
+            0% { filter: brightness(0.95); transform: scale(0.92); }
+            100% { filter: brightness(1.32); transform: scale(1.16); }
+        }
+        /* 조명 모드 3종 */
+        .vanity-mode-warm .vanity-bulb {
+            background: radial-gradient(circle at 35% 35%, #ffffff 0%, #fff4cc 50%, #f5c36c 100%);
+            box-shadow: 0 0 6px 1.5px rgba(255, 222, 145, 0.92), 0 0 14px 3px rgba(255, 198, 102, 0.45);
+            border: 1px solid #e6b873;
+        }
+        .vanity-mode-warm #lighting-tint {
+            background: radial-gradient(circle at 50% 45%, rgba(255, 232, 182, 0.08) 0%, rgba(255, 200, 120, 0.16) 100%);
+        }
+        .vanity-mode-day .vanity-bulb {
+            background: radial-gradient(circle at 35% 35%, #ffffff 0%, #f4f9ff 55%, #d6e7fa 100%);
+            box-shadow: 0 0 6px 1.5px rgba(226, 241, 255, 0.95), 0 0 14px 3px rgba(186, 221, 255, 0.45);
+            border: 1px solid #c6d6e6;
+        }
+        .vanity-mode-day #lighting-tint {
+            background: radial-gradient(circle at 50% 45%, rgba(255, 255, 255, 0.06) 0%, rgba(225, 242, 255, 0.13) 100%);
+        }
+        .vanity-mode-rose .vanity-bulb {
+            background: radial-gradient(circle at 35% 35%, #ffffff 0%, #ffe3ef 50%, #f9a8c9 100%);
+            box-shadow: 0 0 6px 1.5px rgba(255, 186, 218, 0.95), 0 0 14px 3px rgba(244, 114, 182, 0.45);
+            border: 1px solid #e89bbd;
+        }
+        .vanity-mode-rose #lighting-tint {
+            background: radial-gradient(circle at 50% 45%, rgba(255, 215, 232, 0.08) 0%, rgba(249, 168, 212, 0.18) 100%);
+        }
+        /* 거울 유리 반사광 */
+        .mirror-glare {
+            background: linear-gradient(
+                122deg,
+                rgba(255, 255, 255, 0.22) 0%,
+                rgba(255, 255, 255, 0.04) 18%,
+                transparent 24%,
+                rgba(255, 255, 255, 0.13) 32%,
+                transparent 40%,
+                transparent 78%,
+                rgba(255, 255, 255, 0.07) 100%
+            );
+        }
+        /* 대리석 화장대 선반 */
+        .marble-counter {
+            background:
+                linear-gradient(118deg, transparent 15%, rgba(190, 175, 170, 0.24) 16%, transparent 17.5%),
+                linear-gradient(132deg, transparent 48%, rgba(182, 166, 160, 0.18) 49%, transparent 50.5%),
+                linear-gradient(65deg, transparent 70%, rgba(196, 180, 174, 0.22) 71%, transparent 72.5%),
+                linear-gradient(180deg, #ffffff 0%, #f7f3f1 55%, #e8dfdb 100%);
+        }
+        /* 반짝이 애니메이션 */
+        .sparkle {
+            transform-box: fill-box;
+            transform-origin: center;
+            animation: sparkleTwinkle 2.4s ease-in-out infinite;
+        }
+        .celebrate-bulbs .sparkle {
+            animation: sparkleCelebrate 0.85s ease-in-out infinite;
+        }
+        @keyframes sparkleTwinkle {
+            0%, 100% { transform: scale(0.75) rotate(0deg); opacity: 0.45; }
+            50% { transform: scale(1.15) rotate(18deg); opacity: 1; }
+        }
+        @keyframes sparkleCelebrate {
+            0%, 100% { transform: scale(0.85) rotate(-10deg); opacity: 0.7; }
+            50% { transform: scale(1.38) rotate(22deg); opacity: 1; }
+        }
+        /* 바텀시트 부드러운 높이 전환 & 스크롤 가두기 */
+        .pouch-sheet {
+            transition: height 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: height;
+        }
+        .pouch-sheet.dragging {
+            transition: none !important;
+        }
+        .salon-scroll {
+            -webkit-overflow-scrolling: touch;
+            overscroll-behavior: contain;
+            scrollbar-width: none;
+        }
+        .salon-scroll::-webkit-scrollbar {
+            display: none;
+        }
+        /* 선택 버튼 하이라이트 */
+        .swatch-active {
+            transform: scale(1.07);
+            box-shadow: 0 0 0 3px #ec4899, 0 5px 12px rgba(236, 72, 153, 0.32);
+        }
+        .card-active {
+            border-color: #ec4899 !important;
+            background: linear-gradient(180deg, #fff5f8 0%, #ffe6ef 100%) !important;
+            box-shadow: 0 4px 10px rgba(236, 72, 153, 0.18);
+            color: #be185d !important;
+        }
+        .length-btn-active {
+            background: linear-gradient(135deg, #ec4899 0%, #f43f5e 100%) !important;
+            color: #ffffff !important;
+            border-color: #db2777 !important;
+            box-shadow: 0 5px 12px rgba(236, 72, 153, 0.28);
+        }
+        /* 평가 모달 바텀시트 등장 애니메이션 */
+        @keyframes slideUpModal {
+            from { transform: translateY(36px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        .modal-slide-up {
+            animation: slideUpModal 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        /* 손님 사연 펼침 카드 등장 */
+        @keyframes popDown {
+            from { transform: translateY(-8px) scale(0.98); opacity: 0; }
+            to { transform: translateY(0) scale(1); opacity: 1; }
+        }
+        .story-pop {
+            animation: popDown 0.2s ease-out;
+        }
+        /* 안전 영역 패딩 유틸 */
+        .safe-top {
+            padding-top: max(0.5rem, env(safe-area-inset-top));
+        }
+        .safe-bottom {
+            padding-bottom: max(0.65rem, env(safe-area-inset-bottom));
+        }
+        /* 카테고리 탭 가로 스크롤 숨김 */
+        .tab-btn-active {
+            background: #ffffff;
+            color: #db2777;
+            box-shadow: 0 2px 8px rgba(236, 72, 153, 0.16), inset 0 0 0 1px #fbcfe8;
+        }
+        #pouch-sheet button, #app-shell header button { white-space: nowrap; }
+        /* 작은 폰: 화장대 선반을 접고 파우치를 넓게 */
+        @media (orientation: portrait) and (max-height: 640px) {
+            #marble { display: none; }
+            #sheet-handle { padding-top: .35rem; padding-bottom: .2rem; }
+        }
+        /* 폰 가로 화면: 왼쪽 거울, 오른쪽 손님과 파우치 */
+        @media (orientation: landscape) and (max-height: 540px) {
+            #app-shell { display: grid; max-width: none; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); grid-template-rows: auto auto minmax(0, 1fr);
+                padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right); }
+            #app-shell > header { grid-column: 2; grid-row: 1; padding-top: .3rem; padding-bottom: .3rem; }
+            #customer-wrap { grid-column: 2; grid-row: 2; padding-top: .3rem; }
+            #mirror-stage { grid-column: 1; grid-row: 1 / 4; padding: .4rem 3.4rem .3rem 3.4rem; }
+            #mirror-stage > div:nth-child(1) { left: .4rem; } #mirror-stage > div:nth-child(2) { right: .4rem; }
+            #mirror-box { max-width: 100%; }
+            #marble { display: none; }
+            #pouch-sheet { grid-column: 2; grid-row: 3; height: auto !important; min-height: 0; border-radius: 1rem 0 0 0; padding-top: .35rem; }
+            #customer-drawer { max-height: calc(100dvh - 7.4rem); }
+            #sheet-handle, #mirror-zoom-btn { display: none; }
+            #pouch-sheet nav { padding-bottom: .2rem; } .tab-btn { flex-direction: row !important; justify-content: center; }
+            .safe-bottom { padding-bottom: max(.35rem, env(safe-area-inset-bottom)); } #thumb-dock { padding-top: .35rem; } #thumb-dock button { height: 2.5rem; }
+            #review-overlay > div { max-width: 560px; max-height: 96dvh; }
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center">
+
+    <!-- 모바일 앱 메인 셸 (스마트폰 100% / 태블릿·PC에서는 앱 프레임 중앙 정렬) -->
+    <div id="app-shell" class="salon-app-shell w-full max-w-[460px] flex flex-col relative overflow-hidden shadow-[0_0_48px_rgba(120,76,68,0.22)]">
+
+        <!-- 1. 상단 초슬림 앱 헤더 (Safe Area 대응) -->
+        <header class="flex-none safe-top px-3 pb-1.5 flex items-center justify-between gap-2 bg-white/80 backdrop-blur-md border-b border-[#eed8cf] z-30">
+            <div class="flex items-center gap-2 min-w-0">
+                <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-pink-100 to-rose-200 border border-pink-200 flex items-center justify-center text-base shadow-sm flex-none">
+                    👑
+                </div>
+                <div class="min-w-0 leading-tight">
+                    <h1 class="title-font text-lg text-[#c85a7c] leading-none tracking-tight">청담샵</h1>
+                    <div class="flex items-center gap-1.5 mt-0.5 text-[10px] font-bold text-[#8a6560]">
+                        <span class="text-amber-600">⭐ <strong id="avg-rating-text">0.0</strong></span>
+                        <span class="text-[#d6b9ae]">•</span>
+                        <span class="text-pink-600"><strong id="served-count-text">0</strong>/<span id="total-customers-text">7</span>명</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 헤더 우측 빠른 액션 아이콘 버튼 -->
+            <div class="flex items-center gap-1.5 flex-none">
+                <button type="button" onclick="resetMakeup()" aria-label="초기화"
+                    class="w-9 h-9 rounded-xl bg-white border border-[#e8cdc2] text-[#6e524b] text-sm font-bold shadow-sm flex items-center justify-center active:scale-90 transition">
+                    🔄
+                </button>
+                <button type="button" onclick="randomizeMakeup()" aria-label="랜덤 꾸미기"
+                    class="w-9 h-9 rounded-xl bg-purple-500 border border-purple-600 text-white text-sm font-bold shadow-sm flex items-center justify-center active:scale-90 transition">
+                    🎲
+                </button>
+                <button type="button" onclick="nextCustomer()" aria-label="다음 손님"
+                    class="h-9 px-2.5 rounded-xl bg-pink-50 border border-pink-200 text-pink-600 text-xs font-extrabold shadow-sm flex items-center gap-0.5 active:scale-90 transition">
+                    <span>다음</span><span>➡</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- 2. 손님 한 줄 요약 바 (터치 시 사연·힌트 카드가 거울 위로 부드럽게 열림) -->
+        <div id="customer-wrap" class="flex-none px-3 pt-2 pb-1 relative z-40">
+            <button type="button" onclick="toggleStoryDrawer()" id="customer-pill-btn"
+                class="w-full bg-white/95 backdrop-blur-sm border-2 border-[#f2c4d3] rounded-2xl px-3 py-1.5 shadow-sm flex items-center justify-between gap-2 active:scale-[0.985] transition text-left">
+                <!-- JS renderCustomerSummary()가 채웁니다 -->
+            </button>
+
+            <!-- 펼쳐지는 손님 사연 & 추천 레시피 오버레이 카드 -->
+            <div id="customer-drawer" class="hidden max-h-[70dvh] overflow-y-auto story-pop absolute left-3 right-3 top-[calc(100%+2px)] bg-white/98 backdrop-blur-md rounded-2xl border-2 border-[#f3c4d3] p-3 shadow-2xl z-40">
+                <!-- JS renderCustomerDrawer()가 채웁니다 -->
+            </div>
+        </div>
+
+        <!-- 사연 카드 바깥 터치 시 자동 닫힘용 투명 백드롭 -->
+        <div id="drawer-backdrop" onclick="closeStoryDrawer()" class="hidden fixed inset-0 z-[35] bg-black/25"></div>
+
+        <!-- 3. 상단 거울 스테이션 (항상 화면에 고정되어 실시간 반영) -->
+        <section id="mirror-stage" class="flex-1 min-h-0 relative flex flex-col items-center justify-center px-3 pt-1 pb-2 overflow-hidden z-10">
+
+            <!-- 거울 좌상단: 플로팅 조명 3단 토글 필 -->
+            <div class="absolute top-2 left-3 z-20 flex flex-col gap-1 bg-white/88 backdrop-blur-md p-1 rounded-2xl border border-[#e6cbc0] shadow-sm">
+                <button type="button" onclick="setLighting('warm')" data-light="warm"
+                    class="light-btn w-8 h-7 rounded-xl text-[10px] font-extrabold transition flex items-center justify-center bg-amber-400 text-white shadow-sm">
+                    웜
+                </button>
+                <button type="button" onclick="setLighting('day')" data-light="day"
+                    class="light-btn w-8 h-7 rounded-xl text-[10px] font-extrabold transition flex items-center justify-center text-[#6e524b]">
+                    자연
+                </button>
+                <button type="button" onclick="setLighting('rose')" data-light="rose"
+                    class="light-btn w-8 h-7 rounded-xl text-[10px] font-extrabold transition flex items-center justify-center text-[#6e524b]">
+                    핑크
+                </button>
+            </div>
+
+            <!-- 거울 우상단: 크게 보기 (파우치 접기/펼치기) 플로팅 버튼 -->
+            <div class="absolute top-2 right-3 z-20 flex flex-col gap-1.5">
+                <button type="button" onclick="toggleFullMirror()" id="mirror-zoom-btn" aria-label="거울 크게 보기"
+                    class="w-10 h-10 rounded-2xl bg-white/90 backdrop-blur-md border border-[#e6cbc0] text-[#7c564e] shadow-sm flex flex-col items-center justify-center active:scale-90 transition">
+                    <span id="mirror-zoom-icon" class="text-sm leading-none">🔍</span>
+                    <span id="mirror-zoom-label" class="text-[8px] font-bold mt-0.5 leading-none">크게</span>
+                </button>
+                <button type="button" onclick="copyStyleRecipe()" aria-label="레시피 복사"
+                    class="w-10 h-10 rounded-2xl bg-white/90 backdrop-blur-md border border-[#e6cbc0] text-[#7c564e] shadow-sm flex flex-col items-center justify-center active:scale-90 transition">
+                    <span class="text-sm leading-none">📋</span>
+                    <span class="text-[8px] font-bold mt-0.5 leading-none">복사</span>
+                </button>
+            </div>
+
+            <!-- 할리우드 조명 거울 & 대리석 선반 -->
+            <div id="vanity-station" class="vanity-mode-warm h-full max-h-full w-full flex flex-col items-center justify-center min-h-0">
+                <!-- 거울 외곽 프레임 (사용 가능한 높이에 맞춰 자동 축소/확대) -->
+                <div id="mirror-box" class="relative flex-1 min-h-0 max-h-full aspect-[4/5] max-w-[78vw] pt-4 sm:pt-5 px-4 sm:px-5 pb-1.5 rounded-t-[1.75rem] bg-gradient-to-b from-[#fffbf8] via-[#f6e7df] to-[#e9d2c7] border-[3px] border-[#dfb5a1] shadow-[0_10px_24px_rgba(125,84,70,0.2)] flex flex-col">
+
+                    <!-- 상단 할리우드 전구 (5개) -->
+                    <div class="absolute top-1 left-6 right-6 flex justify-between items-center pointer-events-none z-20">
+                        <span class="vanity-bulb w-2.5 h-2.5" style="animation-delay: 0s;"></span>
+                        <span class="vanity-bulb w-2.5 h-2.5" style="animation-delay: 0.4s;"></span>
+                        <span class="vanity-bulb w-2.5 h-2.5" style="animation-delay: 0.8s;"></span>
+                        <span class="vanity-bulb w-2.5 h-2.5" style="animation-delay: 1.2s;"></span>
+                        <span class="vanity-bulb w-2.5 h-2.5" style="animation-delay: 0.3s;"></span>
+                    </div>
+
+                    <!-- 좌측 할리우드 전구 (5개) -->
+                    <div class="absolute left-1 top-7 bottom-6 flex flex-col justify-between items-center pointer-events-none z-20">
+                        <span class="vanity-bulb w-2.5 h-2.5" style="animation-delay: 0.5s;"></span>
+                        <span class="vanity-bulb w-2.5 h-2.5" style="animation-delay: 1.0s;"></span>
+                        <span class="vanity-bulb w-2.5 h-2.5" style="animation-delay: 0.2s;"></span>
+                        <span class="vanity-bulb w-2.5 h-2.5" style="animation-delay: 0.7s;"></span>
+                        <span class="vanity-bulb w-2.5 h-2.5" style="animation-delay: 1.3s;"></span>
+                    </div>
+
+                    <!-- 우측 할리우드 전구 (5개) -->
+                    <div class="absolute right-1 top-7 bottom-6 flex flex-col justify-between items-center pointer-events-none z-20">
+                        <span class="vanity-bulb w-2.5 h-2.5" style="animation-delay: 0.9s;"></span>
+                        <span class="vanity-bulb w-2.5 h-2.5" style="animation-delay: 0.1s;"></span>
+                        <span class="vanity-bulb w-2.5 h-2.5" style="animation-delay: 1.1s;"></span>
+                        <span class="vanity-bulb w-2.5 h-2.5" style="animation-delay: 0.6s;"></span>
+                        <span class="vanity-bulb w-2.5 h-2.5" style="animation-delay: 0.3s;"></span>
+                    </div>
+
+                    <!-- 캐릭터 SVG 거울 유리 안쪽 -->
+                    <div class="relative flex-1 min-h-0 w-full bg-[#f6e8e2] rounded-t-xl border-[2.5px] border-[#d7aa95] shadow-[inset_0_0_16px_rgba(120,82,70,0.18)] flex items-center justify-center overflow-hidden" id="mirror-frame">
+
+                        <!-- 거울 속 살롱 인테리어 배경 SVG -->
+                        <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 300 375" preserveAspectRatio="xMidYMid slice">
+                            <defs>
+                                <linearGradient id="salonWallGrad" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0%" stop-color="#f9eee8"/>
+                                    <stop offset="65%" stop-color="#f2dfd7"/>
+                                    <stop offset="100%" stop-color="#e7cec4"/>
+                                </linearGradient>
+                                <radialGradient id="lampGlow" cx="50%" cy="20%" r="75%">
+                                    <stop offset="0%" stop-color="#fff8d6" stop-opacity="0.85"/>
+                                    <stop offset="45%" stop-color="#ffeab3" stop-opacity="0.28"/>
+                                    <stop offset="100%" stop-color="#ffeab3" stop-opacity="0"/>
+                                </radialGradient>
+                                <linearGradient id="goldTrim" x1="0" y1="0" x2="1" y2="1">
+                                    <stop offset="0%" stop-color="#edd09a"/>
+                                    <stop offset="50%" stop-color="#c99c5d"/>
+                                    <stop offset="100%" stop-color="#e8c387"/>
+                                </linearGradient>
+                                <linearGradient id="velvetChair" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0%" stop-color="#f3c5cf"/>
+                                    <stop offset="55%" stop-color="#e3a4b3"/>
+                                    <stop offset="100%" stop-color="#c98093"/>
+                                </linearGradient>
+                                <linearGradient id="curtainLeft" x1="0" y1="0" x2="1" y2="0">
+                                    <stop offset="0%" stop-color="#e8cfd0" stop-opacity="0.92"/>
+                                    <stop offset="70%" stop-color="#f7eaeb" stop-opacity="0.6"/>
+                                    <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+                                </linearGradient>
+                                <linearGradient id="curtainRight" x1="1" y1="0" x2="0" y2="0">
+                                    <stop offset="0%" stop-color="#e8cfd0" stop-opacity="0.92"/>
+                                    <stop offset="70%" stop-color="#f7eaeb" stop-opacity="0.6"/>
+                                    <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+                                </linearGradient>
+                                <filter id="salonBlur" x="-10%" y="-10%" width="120%" height="120%">
+                                    <feGaussianBlur stdDeviation="1.15"/>
+                                </filter>
+                                <linearGradient id="ceilingShade" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0%" stop-color="#d4b3a6" stop-opacity="0.38"/>
+                                    <stop offset="100%" stop-color="#d4b3a6" stop-opacity="0"/>
+                                </linearGradient>
+                            </defs>
+
+                            <g filter="url(#salonBlur)">
+                                <rect x="0" y="0" width="300" height="375" fill="url(#salonWallGrad)"/>
+                                <g fill="#ffffff" opacity="0.32">
+                                    <rect x="0" y="0" width="14" height="248"/>
+                                    <rect x="28" y="0" width="14" height="248"/>
+                                    <rect x="56" y="0" width="14" height="248"/>
+                                    <rect x="84" y="0" width="14" height="248"/>
+                                    <rect x="112" y="0" width="14" height="248"/>
+                                    <rect x="140" y="0" width="14" height="248"/>
+                                    <rect x="168" y="0" width="14" height="248"/>
+                                    <rect x="196" y="0" width="14" height="248"/>
+                                    <rect x="224" y="0" width="14" height="248"/>
+                                    <rect x="252" y="0" width="14" height="248"/>
+                                    <rect x="280" y="0" width="14" height="248"/>
+                                </g>
+                                <rect x="0" y="0" width="300" height="46" fill="url(#ceilingShade)"/>
+                                <path d="M58 255 L58 102 A92 88 0 0 1 242 102 L242 255" fill="#fcf5f1" fill-opacity="0.48" stroke="#e4c5b8" stroke-width="4"/>
+                                <path d="M68 255 L68 106 A82 78 0 0 1 232 106 L232 255" fill="none" stroke="url(#goldTrim)" stroke-width="1.5" opacity="0.65"/>
+                                <rect x="0" y="246" width="300" height="129" fill="#ebdcd5"/>
+                                <rect x="0" y="242" width="300" height="7" fill="#fff8f5" opacity="0.85"/>
+                                <rect x="0" y="249" width="300" height="3" fill="#d3b8ac" opacity="0.6"/>
+                                <rect x="14" y="262" width="54" height="90" rx="4" fill="none" stroke="#d8bfb3" stroke-width="2.5"/>
+                                <rect x="232" y="262" width="54" height="90" rx="4" fill="none" stroke="#d8bfb3" stroke-width="2.5"/>
+
+                                <!-- 좌/우 살롱 화장품 선반 -->
+                                <rect x="8" y="142" width="66" height="5" rx="2.5" fill="url(#goldTrim)"/>
+                                <rect x="16" y="106" width="12" height="36" rx="3" fill="#f9d8e2"/>
+                                <rect x="18" y="99" width="8" height="7" rx="1.5" fill="#d8b588"/>
+                                <rect x="33" y="128" width="16" height="14" rx="3" fill="#fff7f0" stroke="#e3c9c0" stroke-width="1"/>
+                                <rect x="34" y="124" width="14" height="4" rx="1.5" fill="#e6b89c"/>
+                                <rect x="54" y="118" width="11" height="24" rx="2.5" fill="#e3d5f8"/>
+                                <rect x="57" y="112" width="5" height="6" rx="1" fill="#ffffff"/>
+
+                                <rect x="8" y="206" width="58" height="5" rx="2.5" fill="url(#goldTrim)"/>
+                                <rect x="14" y="191" width="22" height="15" rx="6" fill="#fff8f5"/>
+                                <rect x="18" y="182" width="20" height="11" rx="5" fill="#fbe7ed"/>
+                                <rect x="43" y="178" width="11" height="28" rx="3" fill="#d7eef2"/>
+                                <rect x="46" y="173" width="5" height="5" rx="1" fill="#d1a874"/>
+
+                                <rect x="226" y="142" width="66" height="5" rx="2.5" fill="url(#goldTrim)"/>
+                                <rect x="234" y="122" width="16" height="20" rx="2" fill="#fff6eb"/>
+                                <ellipse cx="242" cy="119" rx="2.5" ry="4" fill="#ffbe55"/>
+                                <rect x="255" y="117" width="15" height="25" rx="4" fill="#f7bdd0"/>
+                                <rect x="259" y="111" width="7" height="6" rx="1" fill="#d4aa6a"/>
+                                <rect x="275" y="108" width="11" height="34" rx="3" fill="#f5e6d3"/>
+                                <rect x="277" y="102" width="7" height="6" rx="1.5" fill="#b88c5e"/>
+
+                                <rect x="234" y="206" width="58" height="5" rx="2.5" fill="url(#goldTrim)"/>
+                                <rect x="242" y="186" width="18" height="20" rx="3" fill="#f3e6e0"/>
+                                <path d="M251 186 C244 176 238 178 242 168 C246 172 250 178 251 186 Z" fill="#9bc29e"/>
+                                <path d="M251 186 C258 174 265 176 260 164 C256 170 253 177 251 186 Z" fill="#82b086"/>
+                                <rect x="268" y="181" width="12" height="25" rx="2.5" fill="#ffe1e8"/>
+
+                                <ellipse cx="44" cy="96" rx="52" ry="66" fill="url(#lampGlow)"/>
+                                <ellipse cx="256" cy="96" rx="52" ry="66" fill="url(#lampGlow)"/>
+                                <line x1="44" y1="0" x2="44" y2="48" stroke="#c89e64" stroke-width="2"/>
+                                <rect x="40" y="46" width="8" height="8" rx="1.5" fill="#c89e64"/>
+                                <circle cx="44" cy="61" r="11" fill="#fffdf2" stroke="#f0d59f" stroke-width="1"/>
+                                <line x1="256" y1="0" x2="256" y2="48" stroke="#c89e64" stroke-width="2"/>
+                                <rect x="252" y="46" width="8" height="8" rx="1.5" fill="#c89e64"/>
+                                <circle cx="256" cy="61" r="11" fill="#fffdf2" stroke="#f0d59f" stroke-width="1"/>
+                                <path d="M0 0 L42 0 C32 95 22 180 12 275 L0 275 Z" fill="url(#curtainLeft)"/>
+                                <path d="M300 0 L258 0 C268 95 278 180 288 275 L300 275 Z" fill="url(#curtainRight)"/>
+
+                                <ellipse cx="272" cy="272" rx="12" ry="20" transform="rotate(24 272 272)" fill="#8ab88e" opacity="0.85"/>
+                                <ellipse cx="286" cy="260" rx="10" ry="18" transform="rotate(42 286 260)" fill="#73a678" opacity="0.8"/>
+                                <ellipse cx="264" cy="288" rx="10" ry="16" transform="rotate(-12 264 288)" fill="#9fc7a2" opacity="0.8"/>
+
+                                <circle cx="88" cy="64" r="10" fill="#ffffff" opacity="0.28"/>
+                                <circle cx="212" cy="52" r="7" fill="#fff6d6" opacity="0.35"/>
+                                <circle cx="26" cy="232" r="8" fill="#ffe6f0" opacity="0.35"/>
+                                <circle cx="274" cy="236" r="11" fill="#fff3cc" opacity="0.3"/>
+                            </g>
+
+                            <!-- 벨벳 메이크업 의자 -->
+                            <g id="salon-chair">
+                                <path d="M48 375 L48 258 C48 212 94 198 150 198 C206 198 252 212 252 258 L252 375 Z" fill="none" stroke="url(#goldTrim)" stroke-width="5"/>
+                                <path d="M52 375 L52 260 C52 217 96 203 150 203 C204 203 248 217 248 260 L248 375 Z" fill="url(#velvetChair)"/>
+                                <path d="M98 214 Q94 285 96 375" fill="none" stroke="#c87b8f" stroke-width="1.5" opacity="0.45"/>
+                                <path d="M150 204 L150 375" fill="none" stroke="#c87b8f" stroke-width="1.5" opacity="0.45"/>
+                                <path d="M202 214 Q206 285 204 375" fill="none" stroke="#c87b8f" stroke-width="1.5" opacity="0.45"/>
+                                <path d="M68 252 C74 222 108 210 150 210 C192 210 226 222 232 252" fill="none" stroke="#ffffff" stroke-width="3" opacity="0.35" stroke-linecap="round"/>
+                            </g>
+                        </svg>
+
+                        <!-- 반짝이 효과 레이어 -->
+                        <svg class="absolute inset-0 w-full h-full pointer-events-none z-10" viewBox="0 0 300 375">
+                            <g id="sparkles-layer" opacity="0.42">
+                                <path class="sparkle" style="animation-delay: 0s;" d="M40 50 L44 60 L54 64 L44 68 L40 78 L36 68 L26 64 L36 60 Z" fill="#FDE047"/>
+                                <path class="sparkle" style="animation-delay: 0.5s;" d="M260 70 L263 78 L271 81 L263 84 L260 92 L257 84 L249 81 L257 78 Z" fill="#F472B6"/>
+                                <path class="sparkle" style="animation-delay: 1s;" d="M50 220 L53 227 L60 230 L53 233 L50 240 L47 233 L40 230 L47 227 Z" fill="#C084FC"/>
+                                <path class="sparkle" style="animation-delay: 0.3s;" d="M250 250 L254 260 L264 264 L254 268 L250 278 L246 268 L236 264 L246 260 Z" fill="#60A5FA"/>
+                                <path class="sparkle" style="animation-delay: 0.8s;" d="M150 26 L153 33 L160 36 L153 39 L150 46 L147 39 L140 36 L147 33 Z" fill="#FFFBEB"/>
+                            </g>
+                        </svg>
+
+                        <!-- 메인 캐릭터 SVG -->
+                        <svg id="character-svg" viewBox="0 0 300 360" class="w-full h-full drop-shadow-md relative z-10">
+                            <defs>
+                                <filter id="charBlushBlur" x="-40%" y="-40%" width="180%" height="180%">
+                                    <feGaussianBlur stdDeviation="5.5"/>
+                                </filter>
+                                <filter id="charShadowBlur" x="-30%" y="-30%" width="160%" height="160%">
+                                    <feGaussianBlur stdDeviation="2.5"/>
+                                </filter>
+                                <clipPath id="charEyeClipL">
+                                    <path d="M107 162 C111 150.5 134 150.5 138 162 C134 172.5 111 172.5 107 162 Z"/>
+                                </clipPath>
+                                <clipPath id="charEyeClipR">
+                                    <path d="M162 162 C166 150.5 189 150.5 193 162 C189 172.5 166 172.5 162 162 Z"/>
+                                </clipPath>
+                                <radialGradient id="charFaceLight" cx="46%" cy="35%" r="65%">
+                                    <stop offset="0%" stop-color="#ffffff" stop-opacity="0.22"/>
+                                    <stop offset="68%" stop-color="#ffffff" stop-opacity="0"/>
+                                    <stop offset="100%" stop-color="#7c4a38" stop-opacity="0.1"/>
+                                </radialGradient>
+                            </defs>
+
+                            <g id="char-hair-back"></g>
+                            <g id="char-body-layer"></g>
+                            <g id="char-face-layer"></g>
+                            <g id="char-blush-layer"></g>
+                            <g id="char-eyeshadow-layer"></g>
+                            <g id="char-eyes-layer"></g>
+                            <g id="char-brows-layer"></g>
+                            <g id="char-nose-layer"></g>
+                            <g id="char-lips-layer"></g>
+                            <g id="char-hair-front"></g>
+                            <g id="char-accessories-layer"></g>
+                        </svg>
+
+                        <!-- 거울 조명 틴트 & 유리 반사광 -->
+                        <div id="lighting-tint" class="absolute inset-0 pointer-events-none z-10 transition-colors duration-300"></div>
+                        <div class="mirror-glare absolute inset-0 pointer-events-none z-20"></div>
+                    </div>
+                </div>
+
+                <!-- 슬림 대리석 화장대 선반 & 뷰티 소품 SVG -->
+                <div id="marble" class="flex-none relative w-[92%] max-w-[332px] h-7 sm:h-8 marble-counter rounded-xl border-2 border-[#dfc9bf] shadow-[0_6px_14px_rgba(120,82,68,0.18)] flex items-end justify-center">
+                    <div class="w-[96%] h-[2px] bg-gradient-to-r from-transparent via-[#d4ab74]/70 to-transparent absolute top-0"></div>
+                    <svg class="w-full h-[54px] -mt-6 pointer-events-none z-20 overflow-visible" viewBox="0 0 360 76" preserveAspectRatio="xMidYMax meet">
+                        <ellipse cx="42" cy="67" rx="21" ry="4" fill="#8b6f64" opacity="0.22"/>
+                        <ellipse cx="76" cy="67" rx="12" ry="3.5" fill="#8b6f64" opacity="0.2"/>
+                        <ellipse cx="290" cy="67" rx="18" ry="4" fill="#8b6f64" opacity="0.22"/>
+                        <ellipse cx="328" cy="67" rx="16" ry="3.5" fill="#8b6f64" opacity="0.2"/>
+
+                        <!-- 브러시 통 -->
+                        <g>
+                            <g transform="rotate(-14 34 45)">
+                                <rect x="31" y="18" width="6" height="30" rx="2" fill="#d99f8c"/>
+                                <rect x="30.5" y="15" width="7" height="10" rx="1" fill="#e0bd82"/>
+                                <ellipse cx="34" cy="11" rx="8" ry="7" fill="#fdf1f5"/>
+                                <ellipse cx="34" cy="9" rx="7" ry="5" fill="#f7b7cd" opacity="0.8"/>
+                            </g>
+                            <g transform="rotate(6 44 45)">
+                                <rect x="42" y="20" width="4.5" height="28" rx="1.5" fill="#c98574"/>
+                                <rect x="41.5" y="17" width="5.5" height="8" rx="1" fill="#e0bd82"/>
+                                <ellipse cx="44.2" cy="14" rx="4.5" ry="5.5" fill="#f8d8c5"/>
+                            </g>
+                            <g transform="rotate(18 52 46)">
+                                <rect x="49.5" y="24" width="5" height="26" rx="1.5" fill="#a8675c"/>
+                                <rect x="49" y="21" width="6" height="7" rx="1" fill="#e0bd82"/>
+                                <ellipse cx="52" cy="17" rx="6" ry="6" fill="#fce4ec"/>
+                                <ellipse cx="52" cy="15" rx="5" ry="3.5" fill="#f48fb1" opacity="0.8"/>
+                            </g>
+                            <path d="M26 37 L58 37 L55 66 Q42 69 29 66 Z" fill="#fffaf7" stroke="#e4cfc5" stroke-width="1.2"/>
+                            <rect x="26" y="37" width="32" height="4" rx="2" fill="#e0bd82"/>
+                        </g>
+
+                        <!-- 립스틱 -->
+                        <g>
+                            <rect x="65" y="47" width="12" height="20" rx="2" fill="#2c2526"/>
+                            <rect x="66.5" y="39" width="9" height="9" rx="1" fill="#e2be82"/>
+                            <path d="M67.5 39 L67.5 31 L74.5 34 L74.5 39 Z" fill="#e11d48"/>
+                            <rect x="81" y="49" width="7" height="18" rx="3" fill="#fbcfe8" stroke="#f9a8d4" stroke-width="0.8"/>
+                            <rect x="81" y="42" width="7" height="8" rx="2" fill="#e2be82"/>
+                        </g>
+
+                        <!-- 향수병 & 컴팩트 -->
+                        <g>
+                            <rect x="275" y="39" width="30" height="27" rx="7" fill="#fff5f8" fill-opacity="0.92" stroke="#e5c8d2" stroke-width="1.2"/>
+                            <rect x="278" y="47" width="24" height="16" rx="4" fill="#f9a8d4" opacity="0.65"/>
+                            <rect x="282" y="48" width="16" height="10" rx="1.5" fill="#ffffff" stroke="#e3c699" stroke-width="0.8"/>
+                            <rect x="285" y="34" width="10" height="6" rx="1" fill="#dfba7c"/>
+                            <circle cx="290" cy="28" r="6" fill="#f0d399" stroke="#d1a660" stroke-width="1"/>
+                            <path d="M290 36 L284 33 L285 39 Z M290 36 L296 33 L295 39 Z" fill="#ec4899"/>
+                        </g>
+                        <g>
+                            <ellipse cx="328" cy="61" rx="15" ry="6" fill="#f3d2c6" stroke="#d6aa95" stroke-width="1.2"/>
+                            <ellipse cx="328" cy="60.5" rx="11" ry="3.8" fill="#f9d8e2"/>
+                            <path d="M315 58 C314 44 342 44 341 58 Z" fill="#e5bfae" stroke="#cfa18c" stroke-width="1"/>
+                            <path d="M318 57 C318 47 338 47 338 57 Z" fill="#e2f1ff" opacity="0.85"/>
+                        </g>
+                    </svg>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. 하단 드래그 가능 메이크업 파우치 바텀시트 -->
+        <section id="pouch-sheet" class="pouch-sheet flex-none flex flex-col bg-[#fffdfb] rounded-t-[1.75rem] border-t-2 border-[#ebd0c5] shadow-[0_-12px_32px_rgba(120,76,68,0.16)] z-30" style="height: 44dvh;">
+
+            <!-- 드래그 핸들 바 (위/아래 스와이프 또는 탭으로 높이 조절) -->
+            <div id="sheet-handle" class="flex-none pt-2 pb-1.5 px-4 flex flex-col items-center cursor-grab active:cursor-grabbing touch-none">
+                <div class="w-11 h-1.5 rounded-full bg-[#e3c6ba] mb-1"></div>
+                <div class="w-full flex items-center justify-between">
+                    <span class="text-[11px] font-extrabold text-[#63443c] flex items-center gap-1">
+                        <span>🎀</span> 파우치
+                        <span id="sheet-height-badge" class="text-[9px] font-bold text-[#a68378] ml-1">위/아래 스와이프</span>
+                    </span>
+                    <span id="current-category-label" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-pink-100 text-pink-600">
+                        피부 &amp; 렌즈
+                    </span>
+                </div>
+            </div>
+
+            <!-- 엄지손가락용 6탭 네비게이션 -->
+            <nav class="flex-none px-2.5 pb-1.5">
+                <div class="grid grid-cols-6 gap-1 bg-[#faf0ec] p-1 rounded-2xl border border-[#ebd5cc]">
+                    <button type="button" onclick="switchTab('skin')" data-tab="skin"
+                        class="tab-btn py-1.5 px-0.5 rounded-xl text-[10px] font-bold transition flex flex-col items-center gap-0.5 tab-btn-active">
+                        <span class="text-base leading-none">🧴</span>
+                        <span>피부</span>
+                    </button>
+                    <button type="button" onclick="switchTab('hair')" data-tab="hair"
+                        class="tab-btn py-1.5 px-0.5 rounded-xl text-[10px] font-bold transition flex flex-col items-center gap-0.5 text-[#7c5d55]">
+                        <span class="text-base leading-none">💇‍♀️</span>
+                        <span>헤어</span>
+                    </button>
+                    <button type="button" onclick="switchTab('eye')" data-tab="eye"
+                        class="tab-btn py-1.5 px-0.5 rounded-xl text-[10px] font-bold transition flex flex-col items-center gap-0.5 text-[#7c5d55]">
+                        <span class="text-base leading-none">👁️</span>
+                        <span>아이</span>
+                    </button>
+                    <button type="button" onclick="switchTab('lip')" data-tab="lip"
+                        class="tab-btn py-1.5 px-0.5 rounded-xl text-[10px] font-bold transition flex flex-col items-center gap-0.5 text-[#7c5d55]">
+                        <span class="text-base leading-none">💄</span>
+                        <span>립&amp;볼</span>
+                    </button>
+                    <button type="button" onclick="switchTab('outfit')" data-tab="outfit"
+                        class="tab-btn py-1.5 px-0.5 rounded-xl text-[10px] font-bold transition flex flex-col items-center gap-0.5 text-[#7c5d55]">
+                        <span class="text-base leading-none">👗</span>
+                        <span>옷</span>
+                    </button>
+                    <button type="button" onclick="switchTab('acc')" data-tab="acc"
+                        class="tab-btn py-1.5 px-0.5 rounded-xl text-[10px] font-bold transition flex flex-col items-center gap-0.5 text-[#7c5d55]">
+                        <span class="text-base leading-none">👑</span>
+                        <span>소품</span>
+                    </button>
+                </div>
+            </nav>
+
+            <!-- 독립 스크롤 옵션 영역 -->
+            <div id="options-container" class="flex-1 min-h-0 overflow-y-auto salon-scroll px-3 pb-2 pt-0.5 space-y-3">
+                <!-- JS renderOptions()가 채웁니다 -->
+            </div>
+
+            <!-- 하단 고정 엄지 독 (Safe Area 대응) -->
+            <div id="thumb-dock" class="flex-none safe-bottom px-3 pt-2 bg-white/95 backdrop-blur border-t border-[#f3e1da] flex items-center gap-2">
+                <button type="button" onclick="openHintQuick()"
+                    class="h-11 px-3.5 rounded-2xl bg-amber-50 active:bg-amber-100 border border-amber-200 text-amber-700 text-xs font-extrabold flex items-center gap-1 active:scale-95 transition flex-none">
+                    <span>💡</span>
+                    <span>힌트</span>
+                </button>
+                <button type="button" onclick="evaluateMakeup()"
+                    class="flex-1 h-11 rounded-2xl bg-gradient-to-r from-pink-500 via-rose-500 to-pink-500 text-white text-sm font-extrabold shadow-[0_6px_16px_rgba(244,63,94,0.34)] flex items-center justify-center gap-1.5 active:scale-[0.97] transition">
+                    <span>⭐</span>
+                    <span>평가받기!</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- 5. 모바일 평가 결과 바텀시트 모달 -->
+        <div id="review-overlay" class="hidden fixed inset-0 z-50 flex items-end justify-center bg-black/40 backdrop-blur-[2px]">
+            <div class="modal-slide-up w-full max-w-[460px] bg-white rounded-t-[2rem] border-t-2 border-pink-200 shadow-2xl px-4 pt-3 safe-bottom max-h-[84dvh] flex flex-col">
+                <div class="w-10 h-1.5 rounded-full bg-pink-200 mx-auto mb-2 flex-none"></div>
+                <div class="overflow-y-auto salon-scroll flex-1 pb-2">
+                    <div class="text-center">
+                        <span id="review-customer-badge" class="inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-pink-100 text-pink-600 mb-1"></span>
+                        <h3 class="title-font text-2xl text-[#c85a7c]">청담샵 스타일 평가</h3>
+                        <div id="review-stars" class="text-3xl tracking-wider my-1 drop-shadow-sm">⭐⭐⭐⭐⭐</div>
+                        <div class="text-xs font-extrabold text-amber-600">
+                            총점 <span id="review-score-num">100</span>점 / 100점
+                        </div>
+                        <p id="review-quote" class="mt-2 text-xs text-[#5c403a] font-medium bg-[#fff5f8] border border-pink-100 rounded-2xl px-3 py-2 leading-relaxed"></p>
+                    </div>
+                    <div id="review-breakdown" class="mt-3 space-y-1.5 text-xs"></div>
+                </div>
+                <div class="flex-none pt-2 border-t border-pink-100 flex flex-col gap-2">
+                    <div class="grid grid-cols-2 gap-2">
+                        <button type="button" onclick="closeReviewOverlay()"
+                            class="h-11 rounded-2xl bg-[#f7ebe6] active:bg-[#edd9d1] text-[#6e524b] text-xs font-extrabold transition active:scale-95">
+                            더 다듬기
+                        </button>
+                        <button type="button" onclick="nextCustomer()"
+                            class="h-11 rounded-2xl bg-gradient-to-r from-pink-500 to-rose-500 text-white text-xs font-extrabold shadow-md transition active:scale-95">
+                            다음 손님 ➡
+                        </button>
+                    </div>
+                    <button type="button" onclick="copyStyleRecipe()"
+                        class="h-9 rounded-xl bg-white border border-[#ebd5cc] text-[#8a6560] text-[11px] font-bold active:scale-95 transition">
+                        📋 오늘의 스타일 레시피 복사하기
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 6. 플로팅 토스트 메시지 (화면 상단 헤더 아래로 배치해 바텀시트 가림 방지) -->
+        <div id="toast-message"
+            class="fixed top-[68px] left-1/2 -translate-x-1/2 z-[60] px-4 py-2 rounded-full bg-[#4a3230]/95 text-white text-xs font-bold shadow-xl pointer-events-none opacity-0 transition-opacity duration-300 whitespace-nowrap max-w-[90vw] truncate">
+            메시지
+        </div>
+    </div>
+
+    <script>
+        /* =========================================================
+           1. 청담샵 메이크업 옵션 데이터 (PC 버전과 동일)
+        ========================================================= */
+        const MAKEUP_DATA = {
+            skinTones: [
+                { id: '19', name: '19호', sub: '아이보리', color: '#FDECE4' },
+                { id: '20', name: '20호', sub: '화사핑크', color: '#FADFD6' },
+                { id: '21', name: '21호', sub: '내추럴', color: '#F5D2BE' },
+                { id: '22', name: '22호', sub: '차분베이지', color: '#ECC2A5' },
+                { id: '23', name: '23호', sub: '미디엄', color: '#DFB08D' },
+                { id: '24', name: '24호', sub: '웜 탠', color: '#CE9A74' },
+                { id: '25', name: '25호', sub: '딥 샌드', color: '#BA845F' }
+            ],
+            eyeColors: [
+                { id: 'espresso', name: '블랙', color: '#2F2224' },
+                { id: 'choco', name: '초코', color: '#5D3A2E' },
+                { id: 'amber', name: '헤이즐', color: '#A46D3C' },
+                { id: 'blue', name: '스카이', color: '#5B9BD5' },
+                { id: 'rose', name: '로즈', color: '#C26D89' },
+                { id: 'gray', name: '애쉬', color: '#7D8B99' },
+                { id: 'green', name: '올리브', color: '#5C8D6E' }
+            ],
+            hairLengths: [
+                { id: 'short', name: '단발', icon: '💇‍♀️', desc: '상큼·세련 기장' },
+                { id: 'long', name: '장발', icon: '👩', desc: '청순·우아 기장' }
+            ],
+            hairStyles: [
+                { id: 'straight', name: '생머리', icon: '✨' },
+                { id: 'wave', name: '웨이브 펌', icon: '🌊' },
+                { id: 'hippie', name: '히피 펌', icon: '〰️' },
+                { id: 'ponytail', name: '포니테일', icon: '🎀' },
+                { id: 'halfup', name: '반묶음', icon: '🌷' },
+                { id: 'bun', name: '당고머리', icon: '🍡' }
+            ],
+            bangsStyles: [
+                { id: 'auto', name: '스타일 맞춤', icon: '🪄' },
+                { id: 'seethrough', name: '시스루 뱅', icon: '🍃' },
+                { id: 'curtain', name: '여신 커튼뱅', icon: '🌙' },
+                { id: 'fullbang', name: '에어 풀뱅', icon: '🍒' },
+                { id: 'hippie', name: '컬리 뱅', icon: '〰️' },
+                { id: 'open', name: '앞머리 없음', icon: '✨' }
+            ],
+            hairColors: [
+                { id: 'black', name: '흑발', color: '#27232A' },
+                { id: 'darkbrown', name: '다크브라운', color: '#4A342E' },
+                { id: 'choco', name: '초코브라운', color: '#6E473B' },
+                { id: 'milktea', name: '밀크티', color: '#B58D6E' },
+                { id: 'blonde', name: '블론드', color: '#DFBE86' },
+                { id: 'pink', name: '로즈핑크', color: '#D986A2' },
+                { id: 'lavender', name: '라벤더', color: '#9C87BC' },
+                { id: 'wine', name: '체리와인', color: '#833344' }
+            ],
+            eyebrowStyles: [
+                { id: 'arch', name: '아치형', icon: '⌒' },
+                { id: 'straight', name: '일자형', icon: '—' },
+                { id: 'chic', name: '세련형', icon: '∧' },
+                { id: 'soft', name: '둥근형', icon: '︵' }
+            ],
+            eyebrowColors: [
+                { id: 'black', name: '블랙', color: '#2E272B' },
+                { id: 'darkbrown', name: '다크', color: '#4E3832' },
+                { id: 'lightbrown', name: '라이트', color: '#8E6A56' },
+                { id: 'rosebrown', name: '로즈', color: '#925B63' },
+                { id: 'ashgray', name: '애쉬', color: '#6E6E78' }
+            ],
+            eyeshadows: [
+                { id: 'none', name: '없음', color: 'transparent' },
+                { id: 'peach', name: '피치', color: '#F6B19A' },
+                { id: 'pink', name: '핑크', color: '#F497B6' },
+                { id: 'coral', name: '코랄', color: '#EC8A7E' },
+                { id: 'lavender', name: '라벤더', color: '#B89BD8' },
+                { id: 'brown', name: '음영', color: '#A57560' },
+                { id: 'champagne', name: '골드', color: '#E8C48E' },
+                { id: 'burgundy', name: '버건디', color: '#A14E63' }
+            ],
+            eyeliners: [
+                { id: 'natural', name: '내추럴' },
+                { id: 'cat', name: '캣츠아이' },
+                { id: 'puppy', name: '강아지눈' },
+                { id: 'smoky', name: '세미스모키' },
+                { id: 'double', name: '더블윙' },
+                { id: 'doll', name: '인형속눈썹' },
+                { id: 'open', name: '트임라인' },
+                { id: 'none', name: '노라인' }
+            ],
+            lipColors: [
+                { id: 'peach', name: '행복숭아', color: '#F47C90' },
+                { id: 'apricot', name: '베어 애프리콧', color: '#D9886B' },
+                { id: 'melon', name: '허니듀멜론', color: '#F89B62' }
+            ],
+            lipStyles: [
+                { id: 'glossy', name: '글로시', icon: '💧' },
+                { id: 'matte', name: '벨벳매트', icon: '💋' },
+                { id: 'gradient', name: '그라데이션', icon: '🌸' }
+            ],
+            blushColors: [
+                { id: 'none', name: '없음', color: 'transparent' },
+                { id: 'coral', name: '코랄살몬', color: '#F49784' },
+                { id: 'tangerine', name: '썸탠저린', color: '#F9965C' },
+                { id: 'latte', name: '라떼 별별해', color: '#C99581' },
+                { id: 'pillow', name: '필로우', color: '#EBA8B8' },
+                { id: 'peanut', name: '땅콩꼬숩', color: '#CFA27E' }
+            ],
+            accessories: [
+                { id: 'none', name: '없음', icon: '🚫' },
+                { id: 'earrings', name: '진주귀걸이', icon: '🦪' },
+                { id: 'clips', name: '하트헤어핀', icon: '💗' },
+                { id: 'headband', name: '리본머리띠', icon: '🎀' },
+                { id: 'tiara', name: '골드티아라', icon: '👑' },
+                { id: 'glasses', name: '동글이안경', icon: '👓' },
+                { id: 'stickers', name: '하트스티커', icon: '💕' }
+            ],
+            outfitStyles: [
+                { id: 'blouse', name: '리본 블라우스', icon: '👚' },
+                { id: 'tweed', name: '트위드 자켓', icon: '🧥' },
+                { id: 'suit', name: '면접 정장', icon: '👔' },
+                { id: 'offshoulder', name: '오프숄더', icon: '👗' },
+                { id: 'cardigan', name: '하트 가디건', icon: '🧶' },
+                { id: 'knit', name: '브이넥 니트', icon: '🤍' }
+            ],
+            outfitColors: [
+                { id: 'white', name: '화이트', color: '#FFF9F6' },
+                { id: 'pink', name: '베이비핑크', color: '#F6C6D6' },
+                { id: 'black', name: '시크블랙', color: '#2D282E' },
+                { id: 'navy', name: '네이비', color: '#34425E' },
+                { id: 'cream', name: '버터크림', color: '#F5E5B8' },
+                { id: 'mint', name: '민트소다', color: '#BDE2DA' },
+                { id: 'lavender', name: '라벤더', color: '#D6C7EB' },
+                { id: 'burgundy', name: '버건디', color: '#7E3345' }
+            ],
+            necklaces: [
+                { id: 'none', name: '없음', icon: '🚫' },
+                { id: 'pearl', name: '진주목걸이', icon: '🦪' },
+                { id: 'gold', name: '골드체인', icon: '✨' },
+                { id: 'choker', name: '하트초커', icon: '🖤' }
+            ]
+        };
+
+        /* =========================================================
+           2. 손님 사연 데이터 (7명)
+        ========================================================= */
+        const CUSTOMERS = [
+            {
+                id: 'jimin', name: '지민', tag: '전남친 결혼식', emoji: '💔',
+                story: '오늘 전남친 결혼식에 가요! 누가 봐도 놓친 걸 후회하게 시크하고 고급스럽게 꾸며주세요!',
+                moods: ['시크·글램', '21호', '장발 웨이브', '트위드 자켓'],
+                recipeText: '21호 · 장발 + 웨이브 펌 · 캣츠아이/더블윙 · 라떼 별별해 · 베어 애프리콧 · 트위드 자켓(블랙/버건디)',
+                base: {
+                    skinId: '23', eyeColor: '#2F2224', hairLength: 'short', hairStyle: 'straight',
+                    hairColor: '#27232A', eyebrowStyle: 'straight', eyebrowColor: '#2E272B',
+                    eyeshadowColor: 'transparent', eyelinerStyle: 'none',
+                    lipId: 'apricot', lipStyle: 'matte', blushId: 'none',
+                    outfitStyle: 'knit', outfitColor: '#F5E5B8', necklace: 'none', accessory: 'none'
+                },
+                target: {
+                    skinIds: ['21'], nearSkinIds: ['20', '22'],
+                    hairLength: 'long', hairStyle: 'wave',
+                    hairColors: ['#27232A', '#4A342E', '#833344'],
+                    eyeliners: ['cat', 'double', 'smoky'],
+                    eyeshadows: ['#A57560', '#A14E63', '#E8C48E'],
+                    blushId: 'latte', altBlushIds: ['peanut'],
+                    lipId: 'apricot', lipStyles: ['matte', 'glossy'],
+                    outfitStyle: 'tweed', outfitColors: ['#2D282E', '#7E3345', '#FFF9F6']
+                },
+                perfectQuote: '완벽해요! 이 모습으로 입장하면 전남친은 물론 하객들 시선 다 뺏을 것 같아요!',
+                goodQuote: '오~ 꽤 시크해졌어요! 조금만 더 날렵하게 다듬으면 레전드 찍을 듯!',
+                lowQuote: '흠... 결혼식장 가면 너무 수수해 보일 것 같아요. 다시 상담 카드 확인해 주세요!'
+            },
+            {
+                id: 'haeun', name: '하은', tag: '첫 소개팅', emoji: '💗',
+                story: '두근두근 오늘 첫 소개팅에 나가요! 청순하고 사랑스러운 복숭아빛 메이크업으로 부탁드려요~',
+                moods: ['청순·러블리', '19호', '장발 반묶음', '리본 블라우스'],
+                recipeText: '19호 · 장발 + 반묶음 · 강아지눈/내추럴 · 필로우 · 행복숭아 · 리본 블라우스(핑크/화이트)',
+                base: {
+                    skinId: '21', eyeColor: '#5D3A2E', hairLength: 'long', hairStyle: 'straight',
+                    hairColor: '#4A342E', eyebrowStyle: 'soft', eyebrowColor: '#4E3832',
+                    eyeshadowColor: 'transparent', eyelinerStyle: 'none',
+                    lipId: 'peach', lipStyle: 'gradient', blushId: 'none',
+                    outfitStyle: 'knit', outfitColor: '#34425E', necklace: 'none', accessory: 'none'
+                },
+                target: {
+                    skinIds: ['19'], nearSkinIds: ['20'],
+                    hairLength: 'long', hairStyle: 'halfup',
+                    hairColors: ['#4A342E', '#6E473B', '#B58D6E'],
+                    eyeliners: ['puppy', 'natural'],
+                    eyeshadows: ['#F497B6', '#F6B19A', '#B89BD8'],
+                    blushId: 'pillow', altBlushIds: ['coral'],
+                    lipId: 'peach', lipStyles: ['glossy', 'gradient'],
+                    outfitStyle: 'blouse', outfitColors: ['#F6C6D6', '#FFF9F6', '#D6C7EB']
+                },
+                perfectQuote: '우와 너무 예뻐요! 소개팅 상대가 첫눈에 반해서 애프터 신청할 것 같아요!',
+                goodQuote: '귀엽고 청순해요! 조금만 더 포근한 핑크 감성을 살리면 100점일 거예요!',
+                lowQuote: '소개팅엔 조금 과하거나 아쉬운 느낌이에요~ 복숭아빛 청순 스타일로 부탁해요!'
+            },
+            {
+                id: 'seoa', name: '서아', tag: '아이돌 팬싸', emoji: '🎤',
+                story: '오늘 최애 아이돌 팬사인회 가요! 통통 튀고 상큼해서 카메라에 확 사는 과즙상으로 해주세요!',
+                moods: ['상큼·과즙', '20호', '단발 히피 펌', '하트 가디건'],
+                recipeText: '20호 · 단발 + 히피 펌 · 인형속눈썹/트임라인 · 썸탠저린 · 허니듀멜론 · 하트 가디건(버터크림/민트/핑크)',
+                base: {
+                    skinId: '22', eyeColor: '#A46D3C', hairLength: 'short', hairStyle: 'straight',
+                    hairColor: '#6E473B', eyebrowStyle: 'straight', eyebrowColor: '#8E6A56',
+                    eyeshadowColor: 'transparent', eyelinerStyle: 'none',
+                    lipId: 'melon', lipStyle: 'glossy', blushId: 'none',
+                    outfitStyle: 'suit', outfitColor: '#2D282E', necklace: 'none', accessory: 'none'
+                },
+                target: {
+                    skinIds: ['20'], nearSkinIds: ['19', '21'],
+                    hairLength: 'short', hairStyle: 'hippie',
+                    hairColors: ['#DFBE86', '#D986A2', '#B58D6E', '#9C87BC', '#6E473B'],
+                    eyeliners: ['doll', 'open'],
+                    eyeshadows: ['#F6B19A', '#EC8A7E', '#E8C48E'],
+                    blushId: 'tangerine', altBlushIds: ['coral'],
+                    lipId: 'melon', lipStyles: ['glossy', 'gradient'],
+                    outfitStyle: 'cardigan', outfitColors: ['#F5E5B8', '#BDE2DA', '#F6C6D6', '#D6C7EB']
+                },
+                perfectQuote: '대박! 진짜 아이돌 같아요! 오늘 팬싸 홈마 사진 레전드 건질 듯해요!',
+                goodQuote: '상큼해요! 히피 펌이랑 귤빛 블러셔를 더 챙기면 완전 찰떡이에요!',
+                lowQuote: '음... 팬싸 가기엔 살짝 심심해요! 톡톡 튀는 과즙미 좀 살려주세요!'
+            },
+            {
+                id: 'yujin', name: '유진', tag: '최종 면접', emoji: '💼',
+                story: '드디어 오늘 대기업 최종 면접이에요! 단정하고 신뢰감 있게, 차분한 톤온톤 스타일로 부탁해요.',
+                moods: ['단정·지적', '22호', '단발 생머리', '면접 정장'],
+                recipeText: '22호 · 단발 + 생머리 · 내추럴/노라인 · 땅콩꼬숩 · 베어 애프리콧 · 면접 정장(네이비/블랙)',
+                base: {
+                    skinId: '20', eyeColor: '#2F2224', hairLength: 'short', hairStyle: 'hippie',
+                    hairColor: '#DFBE86', eyebrowStyle: 'arch', eyebrowColor: '#4E3832',
+                    eyeshadowColor: '#F497B6', eyelinerStyle: 'cat',
+                    lipId: 'peach', lipStyle: 'glossy', blushId: 'tangerine',
+                    outfitStyle: 'offshoulder', outfitColor: '#F6C6D6', necklace: 'none', accessory: 'stickers'
+                },
+                target: {
+                    skinIds: ['22'], nearSkinIds: ['21', '23'],
+                    hairLength: 'short', hairStyle: 'straight',
+                    hairColors: ['#27232A', '#4A342E', '#6E473B'],
+                    eyeliners: ['natural', 'none'],
+                    eyeshadows: ['#A57560', '#F6B19A', 'transparent'],
+                    blushId: 'peanut', altBlushIds: ['latte'],
+                    lipId: 'apricot', lipStyles: ['matte', 'gradient'],
+                    outfitStyle: 'suit', outfitColors: ['#34425E', '#2D282E']
+                },
+                perfectQuote: '정말 깔끔하고 또렷해요! 면접관분들께 좋은 첫인상 남기고 합격할게요!',
+                goodQuote: '단정하고 좋아요! 조금만 더 자연스러운 음영으로 정리되면 딱이에요!',
+                lowQuote: '면접장엔 살짝 화려한 것 같아요! 차분한 단발 생머리 & 내추럴로 바꿔주세요.'
+            },
+            {
+                id: 'dain', name: '다인', tag: '청담 루프탑 파티', emoji: '🥂',
+                story: '불금에 친구들이랑 청담 루프탑 파티 가요! 건강한 25호 톤에 시원한 포니테일과 힙한 눈매 원해요!',
+                moods: ['힙·글램', '25호', '장발 포니테일', '오프숄더'],
+                recipeText: '25호 · 장발 + 포니테일 · 세미스모키/더블윙 · 코랄살몬 · 허니듀멜론 · 오프숄더(블랙/버건디/화이트)',
+                base: {
+                    skinId: '22', eyeColor: '#7D8B99', hairLength: 'long', hairStyle: 'wave',
+                    hairColor: '#4A342E', eyebrowStyle: 'chic', eyebrowColor: '#2E272B',
+                    eyeshadowColor: 'transparent', eyelinerStyle: 'none',
+                    lipId: 'melon', lipStyle: 'glossy', blushId: 'none',
+                    outfitStyle: 'cardigan', outfitColor: '#F5E5B8', necklace: 'none', accessory: 'none'
+                },
+                target: {
+                    skinIds: ['25'], nearSkinIds: ['24'],
+                    hairLength: 'long', hairStyle: 'ponytail',
+                    hairColors: ['#27232A', '#833344', '#DFBE86', '#4A342E'],
+                    eyeliners: ['smoky', 'double', 'cat'],
+                    eyeshadows: ['#E8C48E', '#A14E63', '#A57560'],
+                    blushId: 'coral', altBlushIds: ['tangerine'],
+                    lipId: 'melon', lipStyles: ['glossy', 'matte'],
+                    outfitStyle: 'offshoulder', outfitColors: ['#2D282E', '#7E3345', '#FFF9F6']
+                },
+                perfectQuote: '와 미쳤다! 오늘 루프탑 조명 아래에서 제가 제일 빛날 것 같아요!',
+                goodQuote: '분위기 좋아요! 아이라이너랑 헤어 포인트를 조금 더 살려주면 완벽해요!',
+                lowQuote: '파티 가기엔 너무 무난해요~ 건강한 25호 글램 룩으로 확 변신시켜 주세요!'
+            },
+            {
+                id: 'chaewon', name: '채원', tag: '100일 데이트', emoji: '🌹',
+                story: '오늘 남자친구랑 100일 기념 데이트예요! 산뜻하게 올린 당고머리에 사랑스러운 코랄살몬 메이크업 해주세요!',
+                moods: ['발랄·로맨틱', '23호', '장발 당고머리', '리본 블라우스'],
+                recipeText: '23호 · 장발 + 당고머리 · 강아지눈/트임라인 · 코랄살몬 · 행복숭아 · 리본 블라우스/가디건(화이트/핑크/라벤더)',
+                base: {
+                    skinId: '21', eyeColor: '#5D3A2E', hairLength: 'long', hairStyle: 'straight',
+                    hairColor: '#6E473B', eyebrowStyle: 'soft', eyebrowColor: '#4E3832',
+                    eyeshadowColor: 'transparent', eyelinerStyle: 'none',
+                    lipId: 'peach', lipStyle: 'glossy', blushId: 'none',
+                    outfitStyle: 'suit', outfitColor: '#34425E', necklace: 'none', accessory: 'none'
+                },
+                target: {
+                    skinIds: ['23'], nearSkinIds: ['22', '24'],
+                    hairLength: 'long', hairStyle: 'bun',
+                    hairColors: ['#6E473B', '#4A342E', '#B58D6E', '#D986A2'],
+                    eyeliners: ['puppy', 'open', 'natural'],
+                    eyeshadows: ['#EC8A7E', '#F6B19A', '#F497B6'],
+                    blushId: 'coral', altBlushIds: ['pillow'],
+                    lipId: 'peach', lipStyles: ['glossy', 'gradient'],
+                    outfitStyle: 'blouse', altOutfitStyles: ['cardigan'], outfitColors: ['#FFF9F6', '#F6C6D6', '#D6C7EB']
+                },
+                perfectQuote: '너무 사랑스럽죠?! 오늘 남친이 보자마자 심쿵할 것 같아요! 감사해요 원장님!',
+                goodQuote: '예쁘고 산뜻해요! 당고머리랑 코랄살몬만 살짝 더 챙겨주세요!',
+                lowQuote: '100일 데이트인데 살짝 아쉬워요! 산뜻하고 달콤한 스타일로 다시 부탁드려요!'
+            },
+            {
+                id: 'soyul', name: '소율', tag: '프로필 촬영', emoji: '📸',
+                story: '오디션용 프로필 사진 찍으러 가요! 자연스러운 24호 톤, 단발 웨이브, 포근하고 고급진 음영 부탁해요.',
+                moods: ['내추럴·무드', '24호', '단발 웨이브 펌', '브이넥 니트'],
+                recipeText: '24호 · 단발 + 웨이브 펌 · 내추럴/트임라인 · 땅콩꼬숩 · 베어 애프리콧 · 브이넥 니트(화이트/버터크림/블랙)',
+                base: {
+                    skinId: '20', eyeColor: '#5D3A2E', hairLength: 'long', hairStyle: 'hippie',
+                    hairColor: '#4A342E', eyebrowStyle: 'arch', eyebrowColor: '#4E3832',
+                    eyeshadowColor: 'transparent', eyelinerStyle: 'none',
+                    lipId: 'apricot', lipStyle: 'matte', blushId: 'none',
+                    outfitStyle: 'blouse', outfitColor: '#BDE2DA', necklace: 'none', accessory: 'none'
+                },
+                target: {
+                    skinIds: ['24'], nearSkinIds: ['23', '25'],
+                    hairLength: 'short', hairStyle: 'wave',
+                    hairColors: ['#4A342E', '#27232A', '#6E473B'],
+                    eyeliners: ['natural', 'open'],
+                    eyeshadows: ['#A57560', '#F6B19A', '#E8C48E'],
+                    blushId: 'peanut', altBlushIds: ['latte'],
+                    lipId: 'apricot', lipStyles: ['matte', 'glossy'],
+                    outfitStyle: 'knit', outfitColors: ['#FFF9F6', '#F5E5B8', '#2D282E']
+                },
+                perfectQuote: '우와 분위기 진짜 미쳤어요! 카메라 렌즈가 저만 잡을 것 같은 인생 프로필 확정!',
+                goodQuote: '자연스럽고 멋져요! 단발 웨이브랑 땅콩꼬숩 치크를 조금만 맞춰주세요!',
+                lowQuote: '원래 얼굴 톤이랑 살짝 안 맞아요~ 차분한 24호 무드 스타일로 부탁드려요!'
+            }
+        ];
+
+        /* =========================================================
+           3. 전역 상태 및 모바일 유틸 (햅틱, 토스트, 컬러 계산)
+        ========================================================= */
+        let customerIndex = 0;
+        let showRecipeHint = false;
+        let isStoryOpen = false;
+        let ratingsMap = {};
+        let state = {};
+        let currentTab = 'skin';
+        let toastTimer = null;
+        let sheetMode = 'normal'; // 'mini' | 'normal' | 'tall'
+
+        function haptic(pattern = 10) {
+            try {
+                if (navigator && typeof navigator.vibrate === 'function') {
+                    navigator.vibrate(pattern);
+                }
+            } catch (_) {}
+        }
+
+        function findById(list, id) {
+            return list.find(item => item.id === id) || list[0];
+        }
+
+        function adjustColor(hex, percent) {
+            if (!hex || hex === 'transparent' || !hex.startsWith('#')) return hex;
+            const num = parseInt(hex.slice(1), 16);
+            let r = Math.max(0, Math.min(255, (num >> 16) + Math.round(255 * percent)));
+            let g = Math.max(0, Math.min(255, ((num >> 8) & 0x00FF) + Math.round(255 * percent)));
+            let b = Math.max(0, Math.min(255, (num & 0x0000FF) + Math.round(255 * percent)));
+            return '#' + ((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1);
+        }
+
+        function isDarkHex(hex) {
+            if (!hex || !hex.startsWith('#')) return false;
+            const num = parseInt(hex.slice(1), 16);
+            const r = (num >> 16) & 255;
+            const g = (num >> 8) & 255;
+            const b = num & 255;
+            return (0.299 * r + 0.587 * g + 0.114 * b) < 110;
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast-message');
+            if (!toast) return;
+            toast.textContent = msg;
+            toast.classList.remove('opacity-0');
+            toast.classList.add('opacity-100');
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.remove('opacity-100');
+                toast.classList.add('opacity-0');
+            }, 1900);
+        }
+
+        function loadCustomerBase(customer) {
+            const skinObj = findById(MAKEUP_DATA.skinTones, customer.base.skinId);
+            const blushObj = findById(MAKEUP_DATA.blushColors, customer.base.blushId);
+            const lipObj = findById(MAKEUP_DATA.lipColors, customer.base.lipId);
+            state = {
+                skinId: skinObj.id,
+                skinColor: skinObj.color,
+                eyeColor: customer.base.eyeColor,
+                hairLength: customer.base.hairLength,
+                hairStyle: customer.base.hairStyle,
+                bangsStyle: customer.base.bangsStyle || 'auto',
+                hairColor: customer.base.hairColor,
+                eyebrowStyle: customer.base.eyebrowStyle,
+                eyebrowColor: customer.base.eyebrowColor,
+                eyeshadowColor: customer.base.eyeshadowColor,
+                eyelinerStyle: customer.base.eyelinerStyle,
+                lipId: lipObj.id,
+                lipColor: lipObj.color,
+                lipStyle: customer.base.lipStyle,
+                blushId: blushObj.id,
+                blushColor: blushObj.color,
+                outfitStyle: customer.base.outfitStyle || 'blouse',
+                outfitColor: customer.base.outfitColor || '#F6C6D6',
+                necklace: customer.base.necklace || 'none',
+                accessory: customer.base.accessory
+            };
+        }
+
+        /* =========================================================
+           4. 모바일 바텀시트 스냅 조절 & 터치 제스처
+        ========================================================= */
+        function applySheetMode(mode) {
+            sheetMode = mode;
+            const sheet = document.getElementById('pouch-sheet');
+            const badge = document.getElementById('sheet-height-badge');
+            const zoomIcon = document.getElementById('mirror-zoom-icon');
+            const zoomLabel = document.getElementById('mirror-zoom-label');
+            if (!sheet) return;
+
+            const heights = {
+                mini: 'calc(164px + env(safe-area-inset-bottom))',     // 거울 크게 보기 (탭과 평가 버튼만 남김)
+                normal: window.innerHeight < 640 ? '49dvh' : '44dvh',   // 기본 반반 뷰
+                tall: '63dvh'      // 파우치 크게 보기
+            };
+            sheet.style.height = heights[mode] || '44dvh';
+
+            if (badge) {
+                badge.textContent = mode === 'mini' ? '탭하여 열기' : (mode === 'tall' ? '내려서 거울보기' : '위/아래 스와이프');
+            }
+            if (zoomIcon && zoomLabel) {
+                if (mode === 'mini') {
+                    zoomIcon.textContent = '💄';
+                    zoomLabel.textContent = '파우치';
+                } else {
+                    zoomIcon.textContent = '🔍';
+                    zoomLabel.textContent = '크게';
+                }
+            }
+        }
+
+        function toggleFullMirror() {
+            haptic(12);
+            applySheetMode(sheetMode === 'mini' ? 'normal' : 'mini');
+        }
+
+        function setupSheetGestures() {
+            const handle = document.getElementById('sheet-handle');
+            const sheet = document.getElementById('pouch-sheet');
+            if (!handle || !sheet) return;
+
+            let startY = 0;
+            let startHeight = 0;
+            let moved = false;
+
+            handle.addEventListener('touchstart', (e) => {
+                if (e.touches.length !== 1) return;
+                startY = e.touches[0].clientY;
+                startHeight = sheet.getBoundingClientRect().height;
+                moved = false;
+                sheet.classList.add('dragging');
+            }, { passive: true });
+
+            handle.addEventListener('touchmove', (e) => {
+                if (e.touches.length !== 1) return;
+                const dy = startY - e.touches[0].clientY;
+                if (Math.abs(dy) > 6) moved = true;
+                if (moved) {
+                    e.preventDefault();
+                    const vh = window.innerHeight;
+                    const nextH = Math.max(160, Math.min(vh * 0.72, startHeight + dy));
+                    sheet.style.height = `${nextH}px`;
+                }
+            }, { passive: false });
+
+            const endDrag = () => {
+                if (!sheet.classList.contains('dragging')) return;
+                sheet.classList.remove('dragging');
+                if (!moved) {
+                    // 가볍게 탭하면 높이 순환 (normal -> tall -> mini -> normal)
+                    const order = { normal: 'tall', tall: 'mini', mini: 'normal' };
+                    applySheetMode(order[sheetMode] || 'normal');
+                    haptic(8);
+                    return;
+                }
+                const vh = window.innerHeight;
+                const curRatio = sheet.getBoundingClientRect().height / vh;
+                if (curRatio < (sheetMode === 'mini' ? 0.32 : 0.36)) applySheetMode('mini');
+                else if (curRatio > (vh < 640 ? 0.6 : 0.54)) applySheetMode('tall');
+                else applySheetMode('normal');
+                haptic(8);
+            };
+            handle.addEventListener('touchend', endDrag);
+            handle.addEventListener('touchcancel', () => { moved = true; endDrag(); });
+
+            // PC 마우스 프리뷰에서도 클릭으로 토글 가능
+            handle.addEventListener('click', (e) => {
+                if (window.matchMedia('(pointer: coarse)').matches) return;
+                if (e.detail === 0) return;
+                const order = { normal: 'tall', tall: 'mini', mini: 'normal' };
+                applySheetMode(order[sheetMode] || 'normal');
+            });
+        }
+
+        /* =========================================================
+           5. 상단 HUD, 손님 사연 드로어 & 조명 모드
+        ========================================================= */
+        function setLighting(mode) {
+            haptic(10);
+            const station = document.getElementById('vanity-station');
+            if (!station) return;
+            station.classList.remove('vanity-mode-warm', 'vanity-mode-day', 'vanity-mode-rose');
+            station.classList.add('vanity-mode-' + mode);
+
+            const activeClasses = {
+                warm: 'bg-amber-400 text-white shadow-sm',
+                day: 'bg-sky-400 text-white shadow-sm',
+                rose: 'bg-pink-400 text-white shadow-sm'
+            };
+
+            document.querySelectorAll('.light-btn').forEach(btn => {
+                if (btn.dataset.light === mode) {
+                    btn.className = `light-btn w-8 h-7 rounded-xl text-[10px] font-extrabold transition flex items-center justify-center ${activeClasses[mode]}`;
+                } else {
+                    btn.className = 'light-btn w-8 h-7 rounded-xl text-[10px] font-extrabold transition flex items-center justify-center text-[#6e524b]';
+                }
+            });
+
+            const names = { warm: '웜톤 조명', day: '자연광', rose: '핑크 무드' };
+            showToast(`${names[mode]}으로 변경! 💡`);
+        }
+
+        function updateStatsHUD() {
+            const ratedVals = Object.values(ratingsMap);
+            const avgEl = document.getElementById('avg-rating-text');
+            const countEl = document.getElementById('served-count-text');
+            const totalEl = document.getElementById('total-customers-text');
+            if (totalEl) totalEl.textContent = CUSTOMERS.length;
+            if (countEl) countEl.textContent = ratedVals.length;
+            if (avgEl) {
+                avgEl.textContent = ratedVals.length
+                    ? (ratedVals.reduce((a, b) => a + b, 0) / ratedVals.length).toFixed(1)
+                    : '0.0';
+            }
+        }
+
+        function renderCustomerCard() {
+            const pill = document.getElementById('customer-pill-btn');
+            const drawer = document.getElementById('customer-drawer');
+            const c = CUSTOMERS[customerIndex];
+            const bestStars = ratingsMap[c.id] || 0;
+
+            if (pill) {
+                const badge = bestStars > 0
+                    ? `<span class="text-[9px] font-extrabold px-1.5 py-0.5 rounded-full bg-amber-50 text-amber-600 border border-amber-200 flex-none">⭐${bestStars}</span>`
+                    : `<span class="text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-pink-50 text-pink-500 flex-none">${customerIndex + 1}/${CUSTOMERS.length}</span>`;
+                pill.innerHTML = `
+                    <div class="flex items-center gap-2 min-w-0 flex-1">
+                        <span class="text-lg leading-none flex-none">${c.emoji}</span>
+                        <div class="min-w-0 flex-1">
+                            <div class="flex items-center gap-1.5">
+                                <span class="text-xs font-extrabold text-[#5c403a]">${c.name}</span>
+                                <span class="text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-rose-500 text-white flex-none">${c.tag}</span>
+                                ${badge}
+                            </div>
+                            <p class="text-[11px] text-[#7c5c55] truncate mt-0.5">“${c.story}”</p>
+                        </div>
+                    </div>
+                    <span class="text-[10px] font-extrabold text-pink-500 flex-none px-1.5 py-1 rounded-lg bg-pink-50">
+                        ${isStoryOpen ? '닫기▴' : '사연▾'}
+                    </span>
+                `;
+            }
+
+            if (drawer) {
+                const moodTags = c.moods.map(m =>
+                    `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#fdf1f4] text-[#9e4f68] border border-[#f5d0dc]">#${m}</span>`
+                ).join('');
+                drawer.innerHTML = `
+                    <div class="flex items-center justify-between mb-1.5">
+                        <div class="flex items-center gap-1.5">
+                            <span class="text-base">${c.emoji}</span>
+                            <span class="text-sm font-extrabold text-[#5c403a]">${c.name} 손님</span>
+                            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-500 text-white">${c.tag}</span>
+                        </div>
+                        <button type="button" onclick="closeStoryDrawer()" class="text-xs font-bold text-[#9b7a71] px-2 py-0.5 rounded-lg bg-[#f9ece7]">✕</button>
+                    </div>
+                    <p class="text-xs text-[#5c403a] font-medium leading-relaxed mb-2">“${c.story}”</p>
+                    <div class="flex flex-wrap gap-1 mb-2.5">${moodTags}</div>
+                    <button type="button" onclick="toggleHint()" class="w-full py-2 rounded-xl text-xs font-extrabold border transition active:scale-[0.98] ${showRecipeHint ? 'bg-pink-500 text-white border-pink-500' : 'bg-amber-50 text-amber-700 border-amber-200'}">
+                        ${showRecipeHint ? '💡 추천 레시피 숨기기' : '💡 추천 레시피 정답 힌트 보기'}
+                    </button>
+                    ${showRecipeHint ? `
+                        <div class="mt-2 px-3 py-2 rounded-xl bg-amber-50 border border-amber-200 text-[11px] font-bold text-amber-800 leading-snug">
+                            📋 ${c.recipeText}
+                        </div>
+                    ` : ''}
+                `;
+            }
+        }
+
+        function toggleStoryDrawer() {
+            haptic(8);
+            isStoryOpen = !isStoryOpen;
+            const drawer = document.getElementById('customer-drawer');
+            const backdrop = document.getElementById('drawer-backdrop');
+            if (drawer) drawer.classList.toggle('hidden', !isStoryOpen);
+            if (backdrop) backdrop.classList.toggle('hidden', !isStoryOpen);
+            renderCustomerCard();
+        }
+
+        function closeStoryDrawer() {
+            isStoryOpen = false;
+            const drawer = document.getElementById('customer-drawer');
+            const backdrop = document.getElementById('drawer-backdrop');
+            if (drawer) drawer.classList.add('hidden');
+            if (backdrop) backdrop.classList.add('hidden');
+            renderCustomerCard();
+        }
+
+        function openHintQuick() {
+            haptic(10);
+            showRecipeHint = true;
+            isStoryOpen = true;
+            const drawer = document.getElementById('customer-drawer');
+            const backdrop = document.getElementById('drawer-backdrop');
+            if (drawer) drawer.classList.remove('hidden');
+            if (backdrop) backdrop.classList.remove('hidden');
+            renderCustomerCard();
+        }
+
+        function toggleHint() {
+            haptic(8);
+            showRecipeHint = !showRecipeHint;
+            renderCustomerCard();
+        }
+
+        function nextCustomer() {
+            haptic([12, 30, 12]);
+            closeReviewOverlay();
+            closeStoryDrawer();
+            customerIndex = (customerIndex + 1) % CUSTOMERS.length;
+            showRecipeHint = false;
+            loadCustomerBase(CUSTOMERS[customerIndex]);
+            const sparkles = document.getElementById('sparkles-layer');
+            if (sparkles) sparkles.setAttribute('opacity', '0.42');
+            renderCustomerCard();
+            updateCharacterSVG();
+            renderOptions();
+            const c = CUSTOMERS[customerIndex];
+            const done = Object.values(ratingsMap);
+            if (customerIndex === 0 && done.length === CUSTOMERS.length) showToast(`🎉 오늘 손님 ${done.length}명 완료! 평균 별점 ${(done.reduce((a, b) => a + b, 0) / done.length).toFixed(1)}`);
+            else showToast(`${c.emoji} ${c.name} 손님(${c.tag}) 입장!`);
+        }
+
+        /* =========================================================
+           6. 캐릭터 SVG 앞머리 & 전체 실시간 렌더링
+        ========================================================= */
+        function resolveBangsStyle() {
+            if (state.bangsStyle && state.bangsStyle !== 'auto') return state.bangsStyle;
+            switch (state.hairStyle) {
+                case 'wave':
+                case 'ponytail': return 'curtain';
+                case 'hippie': return 'hippie';
+                default: return 'seethrough';
+            }
+        }
+
+        function buildFrontHairSVG(hair, hairDark, hairLight, skinShadow, isShort, skin = '#F5D2BE') {
+            const bangsType = resolveBangsStyle();
+            const isUpdo = state.hairStyle === 'ponytail' || state.hairStyle === 'bun';
+            const topY = isUpdo ? 50 : 46;
+
+            const crownBase = `
+                <path d="M70 156 C64 ${topY + 34} 98 ${topY} 150 ${topY} C202 ${topY} 236 ${topY + 34} 230 156 C220 128 210 106 192 98 C176 92 124 92 108 98 C90 106 80 128 70 156 Z" fill="${hair}"/>
+            `;
+
+            let sideHair = '';
+            if (isUpdo) {
+                sideHair = `
+                    <path d="M100 92 C78 122 76 168 86 206 C90 218 96 226 102 228 C94 206 94 176 98 148 C100 128 102 108 106 92 Z" fill="${hair}"/>
+                    <path d="M200 92 C222 122 224 168 214 206 C210 218 204 226 198 228 C206 206 206 176 202 148 C200 128 198 108 194 92 Z" fill="${hair}"/>
+                    <path d="M88 156 C84 180 86 200 94 216 M212 156 C216 180 214 200 206 216" stroke="${hairDark}" stroke-width="1" fill="none" opacity="0.28" stroke-linecap="round"/>
+                `;
+            } else if (isShort) {
+                sideHair = `
+                    <path d="M102 88 C74 124 70 184 92 228 C99 236 109 238 116 236 C102 218 94 188 94 156 C94 130 98 108 108 88 Z" fill="${hair}"/>
+                    <path d="M198 88 C226 124 230 184 208 228 C201 236 191 238 184 236 C198 218 206 188 206 156 C206 130 202 108 192 88 Z" fill="${hair}"/>
+                    <path d="M85 152 C82 186 90 214 104 230 M215 152 C218 186 210 214 196 230" stroke="${hairLight}" stroke-width="2" fill="none" opacity="0.24" stroke-linecap="round"/>
+                `;
+            } else {
+                sideHair = `
+                    <path d="M102 88 C72 128 68 196 84 256 C89 270 96 280 104 284 C95 258 92 222 94 182 C95 148 98 118 108 88 Z" fill="${hair}"/>
+                    <path d="M198 88 C228 128 232 196 216 256 C211 270 204 280 196 284 C205 258 208 222 206 182 C205 148 202 118 192 88 Z" fill="${hair}"/>
+                    <path d="M83 156 C78 198 82 238 94 272 M217 156 C222 198 218 238 206 272" stroke="${hairLight}" stroke-width="2.1" fill="none" opacity="0.24" stroke-linecap="round"/>
+                `;
+            }
+
+            const commonGloss = `
+                <path d="M104 ${topY + 34} Q124 ${topY + 18} 146 ${topY + 23} Q172 ${topY + 17} 196 ${topY + 34}" stroke="${hairLight}" stroke-width="3.2" fill="none" opacity="0.32" stroke-linecap="round"/>
+                <path d="M116 ${topY + 29} Q132 ${topY + 21} 146 ${topY + 24} M156 ${topY + 23} Q172 ${topY + 20} 186 ${topY + 29}" stroke="#ffffff" stroke-width="1.2" fill="none" opacity="0.16" stroke-linecap="round"/>
+            `;
+
+            switch (bangsType) {
+                case 'curtain':
+                    return `
+                        <path d="M98 106 C112 94 134 92 150 92 C166 92 188 94 202 106 C198 134 184 148 168 144 C158 128 154 114 150 100 C146 114 142 128 132 144 C116 148 102 134 98 106 Z" fill="${skinShadow}" opacity="0.14" filter="url(#charShadowBlur)"/>
+                        ${sideHair}${crownBase}
+                        <path d="M150 72 C126 76 102 92 84 124 C80 134 76 146 74 158 C84 136 96 116 116 102 C130 92 142 88 150 88 Z" fill="${hair}"/>
+                        <path d="M150 72 C174 76 198 92 216 124 C220 134 224 146 226 158 C216 136 204 116 184 102 C170 92 158 88 150 88 Z" fill="${hair}"/>
+                        <path d="M150 86 C134 92 116 108 102 134 C90 156 86 182 92 206 C96 186 106 164 122 140 C135 120 144 104 150 92 Z" fill="${hair}"/>
+                        <path d="M150 86 C166 92 184 108 198 134 C210 156 214 182 208 206 C204 186 194 164 178 140 C165 120 156 104 150 92 Z" fill="${hair}"/>
+                        <path d="M150 62 C148.9 72 148.9 84 150 93 C151.1 84 151.1 72 150 62 Z" fill="${skin}" opacity="0.62"/>
+                        <path d="M150 63 L150 93" stroke="${skinShadow}" stroke-width="0.7" opacity="0.45"/>
+                        <path d="M144 92 C140 101 135 109 130 116 M156 92 C160 101 165 109 170 116" stroke="${hair}" stroke-width="1.4" fill="none" opacity="0.52" stroke-linecap="round"/>
+                        <path d="M138 66 C118 88 104 116 96 150 M162 66 C182 88 196 116 204 150" stroke="${hairDark}" stroke-width="1.2" fill="none" opacity="0.28" stroke-linecap="round"/>
+                        <path d="M114 116 Q122 106 132 100 M186 116 Q178 106 168 100" stroke="${hairLight}" stroke-width="2" fill="none" opacity="0.34" stroke-linecap="round"/>
+                        ${commonGloss}
+                    `;
+                case 'fullbang':
+                    return `
+                        <path d="M92 104 Q150 98 208 104 Q208 136 186 137 Q150 139 114 137 Q92 136 92 104 Z" fill="${skinShadow}" opacity="0.16" filter="url(#charShadowBlur)"/>
+                        ${sideHair}${crownBase}
+                        <path d="M90 96 C100 80 200 80 210 96 C214 112 212 126 204 132 C196 131 190 128 184 131 C174 130 166 128 158 131 C152 132 148 132 142 131 C134 128 126 130 116 131 C110 128 104 131 96 132 C88 126 86 112 90 96 Z" fill="${hair}"/>
+                        <path d="M98 92 C86 108 82 136 86 172 C90 152 96 128 108 108 Z" fill="${hair}"/>
+                        <path d="M202 92 C214 108 218 136 214 172 C210 152 204 128 192 108 Z" fill="${hair}"/>
+                        <path d="M112 86 C108 102 107 116 109 128 M130 83 C128 101 128 116 130 129 M150 82 C150 101 150 116 150 129 M170 83 C172 101 172 116 170 129 M188 86 C192 102 193 116 191 128" stroke="${hairDark}" stroke-width="1.15" fill="none" opacity="0.28" stroke-linecap="round"/>
+                        <path d="M104 114 Q126 110 150 112 Q174 110 196 114" stroke="${hairLight}" stroke-width="2.6" fill="none" opacity="0.34" stroke-linecap="round"/>
+                        ${commonGloss}
+                    `;
+                case 'hippie':
+                    return `
+                        <path d="M92 104 Q150 112 208 104 Q208 134 186 136 Q150 138 114 136 Q92 134 92 104 Z" fill="${skinShadow}" opacity="0.16" filter="url(#charShadowBlur)"/>
+                        ${sideHair}${crownBase}
+                        <path d="M86 100 C98 78 202 78 214 100 C216 114 206 122 192 122 C176 124 164 122 150 123 C136 122 124 124 108 122 C94 122 84 114 86 100 Z" fill="${hair}"/>
+                        <path d="M108 86 C90 96 86 114 92 130 C98 144 86 154 92 166 C98 168 104 162 104 152 C104 142 112 132 108 118 C106 106 112 96 120 88 Z" fill="${hair}"/>
+                        <path d="M192 86 C210 96 214 114 208 130 C202 144 214 154 208 166 C202 168 196 162 196 152 C196 142 188 132 192 118 C194 106 188 96 180 88 Z" fill="${hair}"/>
+                        <path d="M118 82 C102 94 102 112 110 126 C114 134 118 136 124 132 C128 124 124 110 132 90 Z" fill="${hair}"/>
+                        <path d="M134 80 C122 94 124 112 130 127 C134 134 140 135 144 129 C148 118 144 104 148 82 Z" fill="${hair}"/>
+                        <path d="M146 78 C140 94 142 112 146 128 C149 134 155 134 158 128 C162 112 160 94 154 78 Z" fill="${hair}"/>
+                        <path d="M152 82 C156 104 152 118 156 129 C160 135 166 134 170 127 C176 112 178 94 166 80 Z" fill="${hair}"/>
+                        <path d="M168 90 C176 110 172 124 176 132 C182 136 186 134 190 126 C198 112 198 94 182 82 Z" fill="${hair}"/>
+                        <path d="M122 126 C118 133 122 138 118 142 M148 124 C146 131 151 135 149 140 M176 126 C180 133 176 138 180 142" stroke="${hair}" stroke-width="1.5" fill="none" opacity="0.7" stroke-linecap="round"/>
+                        <path d="M114 86 Q106 104 110 122 M130 82 Q125 100 129 120 M148 80 Q145 100 148 120 M166 82 Q171 100 168 120 M184 86 Q192 104 188 122" stroke="${hairDark}" stroke-width="1.35" fill="none" opacity="0.34" stroke-linecap="round"/>
+                        <path d="M102 100 C97 109 99 118 104 125 M118 94 C114 103 116 112 121 119 M136 92 C132 101 134 110 139 117 M155 92 C152 101 154 110 158 117 M176 94 C180 103 179 112 174 119 M194 100 C199 109 197 118 192 125" stroke="${hairLight}" stroke-width="1.7" fill="none" opacity="0.36" stroke-linecap="round"/>
+                        ${commonGloss}
+                    `;
+                case 'open':
+                    return `
+                        <path d="M94 118 C104 102 122 98 142 96 C162 96 184 98 206 116 C192 104 172 102 142 102 C116 102 102 108 94 118 Z" fill="${skinShadow}" opacity="0.16" filter="url(#charShadowBlur)"/>
+                        ${sideHair}${crownBase}
+                        <path d="M142 62 C116 66 90 88 74 148 C82 126 96 108 116 102 C128 99 138 100 142 96 Z" fill="${hair}"/>
+                        <path d="M142 62 C170 58 206 78 226 148 C218 124 202 106 182 100 C166 96 152 101 142 96 Z" fill="${hair}"/>
+                        <path d="M142 62 C140.8 72 140.8 84 142 95 C143.2 84 143.2 72 142 62 Z" fill="${skin}" opacity="0.62"/>
+                        <path d="M142 64 L142 95" stroke="${skinShadow}" stroke-width="0.7" opacity="0.45"/>
+                        <path d="M136 98 C132 103 128 106 124 108 M124 100 C118 105 113 108 109 112 M152 98 C156 103 161 106 165 108 M168 99 C174 104 180 107 185 111" stroke="${hair}" stroke-width="1.25" fill="none" opacity="0.42" stroke-linecap="round"/>
+                        <path d="M126 62 C104 80 90 104 84 134 M162 58 C188 74 206 100 214 132" stroke="${hairDark}" stroke-width="1.2" fill="none" opacity="0.3" stroke-linecap="round"/>
+                        <path d="M104 ${topY + 34} Q120 ${topY + 20} 138 ${topY + 23}" stroke="${hairLight}" stroke-width="3.2" fill="none" opacity="0.32" stroke-linecap="round"/>
+                        <path d="M148 ${topY + 20} C166 ${topY + 10} 188 ${topY + 18} 200 ${topY + 34}" stroke="${hairLight}" stroke-width="3.8" fill="none" opacity="0.38" stroke-linecap="round"/>
+                        <path d="M153 ${topY + 21} C168 ${topY + 13} 184 ${topY + 20} 194 ${topY + 32}" stroke="#ffffff" stroke-width="1.4" fill="none" opacity="0.2" stroke-linecap="round"/>
+                    `;
+                case 'seethrough':
+                default:
+                    return `
+                        <path d="M98 98 Q150 92 202 98 Q198 134 176 136 Q150 138 124 136 Q102 134 98 98 Z" fill="${skinShadow}" opacity="0.14" filter="url(#charShadowBlur)"/>
+                        ${sideHair}${crownBase}
+                        <path d="M92 98 C102 80 198 80 208 98 C206 112 196 118 180 119 C164 120 136 120 120 119 C104 118 94 112 92 98 Z" fill="${hair}" opacity="0.62"/>
+                        <path d="M104 114 Q150 116 196 114 Q190 126 150 127 Q110 126 104 114 Z" fill="${hair}" opacity="0.28"/>
+                        <path d="M118 82 C96 96 84 122 82 158 C82 178 88 194 98 202 C94 182 95 158 101 134 C106 114 114 96 124 82 Z" fill="${hair}"/>
+                        <path d="M182 82 C204 96 216 122 218 158 C218 178 212 194 202 202 C206 182 205 158 199 134 C194 114 186 96 176 82 Z" fill="${hair}"/>
+                        <path d="M116 80 C104 98 101 114 104 130 C106 133 111 132 114 128 C119 112 122 96 128 79 Z" fill="${hair}"/>
+                        <path d="M126 78 C116 96 115 113 119 129 C122 133 128 133 132 128 C136 112 137 96 140 77 Z" fill="${hair}" opacity="0.96"/>
+                        <path d="M138 76 C132 95 131 112 134 128 C137 132 141 132 144 128 C147 112 147 95 147 76 Z" fill="${hair}" opacity="0.95"/>
+                        <path d="M146 76 C144 95 144 113 147 129 C149 132 152 132 154 129 C157 113 157 95 155 76 Z" fill="${hair}" opacity="0.95"/>
+                        <path d="M153 76 C153 95 153 112 156 128 C159 132 163 132 166 128 C169 112 168 95 162 76 Z" fill="${hair}" opacity="0.95"/>
+                        <path d="M160 77 C163 96 164 112 168 128 C172 133 178 133 181 129 C185 113 184 96 174 78 Z" fill="${hair}" opacity="0.96"/>
+                        <path d="M172 79 C178 96 181 112 186 128 C189 132 194 133 196 130 C199 114 196 98 184 80 Z" fill="${hair}"/>
+                        <path d="M116 80 C112 96 112 112 115 126 M132 76 C130 94 130 110 132 126 M146 76 C145 94 145 112 147 126 M156 76 C157 94 157 112 155 126 M168 77 C170 94 170 110 168 126 M184 80 C188 96 188 112 185 126" stroke="${hairDark}" stroke-width="1.1" fill="none" opacity="0.28" stroke-linecap="round"/>
+                        <path d="M108 112 Q122 108 134 111 M140 110 Q150 107 160 110 M166 111 Q178 108 192 112" stroke="${hairLight}" stroke-width="2.2" fill="none" opacity="0.34" stroke-linecap="round"/>
+                        ${commonGloss}
+                    `;
+            }
+        }
+
+        function updateCharacterSVG() {
+            try {
+                const skin = state.skinColor;
+                const skinShadow = adjustColor(skin, -0.14);
+                const hair = state.hairColor;
+                const hairDark = adjustColor(hair, -0.18);
+                const hairLight = adjustColor(hair, 0.22);
+                const isShort = state.hairLength === 'short';
+
+                // (1) 뒷머리
+                const hairBackEl = document.getElementById('char-hair-back');
+                if (hairBackEl) {
+                    let backMarkup = '';
+                    switch (state.hairStyle) {
+                        case 'wave':
+                            backMarkup = isShort ? `
+                                <path d="M74 134 C66 90 100 50 150 50 C200 50 234 90 226 134 C236 160 228 182 234 202 C239 220 228 238 206 238 C188 238 172 232 150 232 C128 232 112 238 94 238 C72 238 61 220 66 202 C72 182 64 160 74 134 Z" fill="${hair}" stroke="${hairDark}" stroke-width="1.5"/>
+                                <path d="M78 168 Q68 188 80 206 Q74 222 86 232 M222 168 Q232 188 220 206 Q226 222 214 232" stroke="${hairLight}" stroke-width="3.2" fill="none" opacity="0.24" stroke-linecap="round"/>
+                            ` : `
+                                <path d="M74 134 C66 88 100 50 150 50 C200 50 234 88 226 134 C238 164 226 190 238 220 C248 248 228 276 238 308 C244 328 232 348 214 358 L86 358 C68 348 56 328 62 308 C72 276 52 248 62 220 C74 190 62 164 74 134 Z" fill="${hair}" stroke="${hairDark}" stroke-width="1.5"/>
+                                <path d="M78 182 Q66 212 80 242 Q66 274 82 308 Q74 330 88 350 M222 182 Q234 212 220 242 Q234 274 218 308 Q226 330 212 350" stroke="${hairLight}" stroke-width="3.6" fill="none" opacity="0.24" stroke-linecap="round"/>
+                            `;
+                            break;
+                        case 'hippie':
+                            backMarkup = isShort ? `
+                                <path d="M72 132 C62 84 98 48 150 48 C202 48 238 84 228 132 Q242 150 228 168 Q246 186 229 204 Q242 224 216 236 C194 242 172 234 150 236 C128 234 106 242 84 236 Q58 224 71 204 Q54 186 72 168 Q58 150 72 132 Z" fill="${hair}" stroke="${hairDark}" stroke-width="1.5"/>
+                                <path d="M76 156 Q68 172 78 186 Q68 202 80 216 M224 156 Q232 172 222 186 Q232 202 220 216" stroke="${hairLight}" stroke-width="3" fill="none" opacity="0.25" stroke-linecap="round"/>
+                            ` : `
+                                <path d="M72 132 C62 84 98 48 150 48 C202 48 238 84 228 132 Q244 156 226 178 Q246 202 226 226 Q248 250 228 276 Q248 302 228 328 Q238 346 220 358 L80 358 Q62 346 72 328 Q52 302 72 276 Q52 250 74 226 Q54 202 74 178 Q56 156 72 132 Z" fill="${hair}" stroke="${hairDark}" stroke-width="1.5"/>
+                                <path d="M78 168 Q66 190 80 212 Q66 234 80 256 Q66 280 82 304 Q72 326 84 348 M222 168 Q234 190 220 212 Q234 234 220 256 Q234 280 218 304 Q228 326 216 348" stroke="${hairLight}" stroke-width="3.2" fill="none" opacity="0.25" stroke-linecap="round"/>
+                            `;
+                            break;
+                        case 'ponytail':
+                            backMarkup = isShort ? `
+                                <path d="M180 76 C214 54 246 76 244 128 C243 158 234 188 220 206 C222 178 214 142 198 118 Z" fill="${hair}" stroke="${hairDark}" stroke-width="1.4"/>
+                                <path d="M198 84 C222 86 234 114 232 152" stroke="${hairLight}" stroke-width="3" fill="none" opacity="0.25" stroke-linecap="round"/>
+                                <ellipse cx="188" cy="84" rx="11" ry="16" transform="rotate(32 188 84)" fill="#f472b6" stroke="#db2777" stroke-width="1.2"/>
+                                <path d="M78 148 C76 86 106 52 150 52 C194 52 224 86 222 148 C220 186 202 214 150 216 C98 214 80 186 78 148 Z" fill="${hair}" stroke="${hairDark}" stroke-width="1.5"/>
+                            ` : `
+                                <path d="M178 72 C226 42 262 78 258 158 C255 224 244 282 222 332 C224 280 228 214 204 142 Z" fill="${hair}" stroke="${hairDark}" stroke-width="1.5"/>
+                                <path d="M198 82 C234 90 248 154 242 224 C238 264 230 296 224 316" stroke="${hairLight}" stroke-width="3.6" fill="none" opacity="0.25" stroke-linecap="round"/>
+                                <ellipse cx="188" cy="82" rx="12" ry="17" transform="rotate(32 188 82)" fill="#f472b6" stroke="#db2777" stroke-width="1.2"/>
+                                <path d="M78 148 C76 86 106 52 150 52 C194 52 224 86 222 148 C220 188 202 216 150 218 C98 216 80 188 78 148 Z" fill="${hair}" stroke="${hairDark}" stroke-width="1.5"/>
+                            `;
+                            break;
+                        case 'halfup':
+                            backMarkup = isShort ? `
+                                <path d="M150 48 L124 36 L128 60 Z M150 48 L176 36 L172 60 Z" fill="#f9a8d4" stroke="#db2777" stroke-width="1.2"/>
+                                <circle cx="150" cy="48" r="6" fill="#ec4899" stroke="#be185d" stroke-width="1.2"/>
+                                <path d="M76 138 C74 88 104 52 150 52 C196 52 226 88 224 138 C226 184 224 220 206 234 C188 242 172 232 150 232 C128 232 112 242 94 234 C76 220 74 184 76 138 Z" fill="${hair}" stroke="${hairDark}" stroke-width="1.5"/>
+                            ` : `
+                                <path d="M150 48 L122 34 L126 60 Z M150 48 L178 34 L174 60 Z" fill="#f9a8d4" stroke="#db2777" stroke-width="1.2"/>
+                                <circle cx="150" cy="48" r="6" fill="#ec4899" stroke="#be185d" stroke-width="1.2"/>
+                                <path d="M76 138 C74 86 104 52 150 52 C196 52 226 86 224 138 C228 202 232 288 222 358 L78 358 C68 288 72 202 76 138 Z" fill="${hair}" stroke="${hairDark}" stroke-width="1.5"/>
+                                <path d="M84 186 Q76 254 88 344 M216 186 Q224 254 212 344" stroke="${hairLight}" stroke-width="3.2" fill="none" opacity="0.22" stroke-linecap="round"/>
+                            `;
+                            break;
+                        case 'bun':
+                            backMarkup = isShort ? `
+                                <ellipse cx="150" cy="42" rx="31" ry="22" fill="${hair}" stroke="${hairDark}" stroke-width="1.5"/>
+                                <path d="M132 34 Q150 22 170 36" stroke="${hairLight}" stroke-width="3" fill="none" opacity="0.28" stroke-linecap="round"/>
+                                <ellipse cx="150" cy="57" rx="22" ry="6" fill="#f472b6" stroke="#db2777" stroke-width="1.2"/>
+                                <path d="M78 148 C76 86 106 52 150 52 C194 52 224 86 222 148 C220 184 202 212 150 214 C98 212 80 184 78 148 Z" fill="${hair}" stroke="${hairDark}" stroke-width="1.5"/>
+                            ` : `
+                                <ellipse cx="150" cy="39" rx="38" ry="25" fill="${hair}" stroke="${hairDark}" stroke-width="1.5"/>
+                                <path d="M126 32 Q150 18 176 34" stroke="${hairLight}" stroke-width="3.4" fill="none" opacity="0.28" stroke-linecap="round"/>
+                                <ellipse cx="150" cy="56" rx="25" ry="6.5" fill="#f472b6" stroke="#db2777" stroke-width="1.2"/>
+                                <path d="M78 148 C76 86 106 52 150 52 C194 52 224 86 222 148 C224 198 218 242 204 268 C184 242 168 228 150 228 C132 228 116 242 96 268 C82 242 76 198 78 148 Z" fill="${hair}" stroke="${hairDark}" stroke-width="1.5"/>
+                            `;
+                            break;
+                        default:
+                            backMarkup = isShort ? `
+                                <path d="M76 138 C74 84 106 50 150 50 C194 50 226 84 224 138 C226 184 222 218 206 232 C190 242 174 234 150 234 C126 234 110 242 94 232 C78 218 74 184 76 138 Z" fill="${hair}" stroke="${hairDark}" stroke-width="1.5"/>
+                                <path d="M84 156 Q80 198 92 224 M216 156 Q220 198 208 224" stroke="${hairLight}" stroke-width="3.2" fill="none" opacity="0.24" stroke-linecap="round"/>
+                            ` : `
+                                <path d="M76 138 C74 84 106 50 150 50 C194 50 226 84 224 138 C228 206 232 288 224 358 L76 358 C68 288 72 206 76 138 Z" fill="${hair}" stroke="${hairDark}" stroke-width="1.5"/>
+                                <path d="M84 164 L82 346 M216 164 L218 346" stroke="${hairLight}" stroke-width="3.4" fill="none" opacity="0.22" stroke-linecap="round"/>
+                            `;
+                            break;
+                    }
+                    hairBackEl.innerHTML = backMarkup;
+                }
+
+                // (2) 몸, 의상, 목걸이
+                const bodyEl = document.getElementById('char-body-layer');
+                if (bodyEl) {
+                    const oColor = state.outfitColor || '#F6C6D6';
+                    const isDark = isDarkHex(oColor);
+                    const oDark = adjustColor(oColor, isDark ? 0.16 : -0.16);
+                    const oLight = adjustColor(oColor, isDark ? 0.24 : 0.1);
+                    const seamColor = isDark ? 'rgba(255,255,255,0.22)' : 'rgba(110,72,66,0.22)';
+
+                    let outfitMarkup = '';
+                    switch (state.outfitStyle) {
+                        case 'tweed':
+                            outfitMarkup = `
+                                <defs>
+                                    <clipPath id="charTweedClip">
+                                        <path d="M52 360 C55 314 78 286 112 279 L124 276 Q150 302 176 276 L188 279 C222 286 245 314 248 360 Z"/>
+                                    </clipPath>
+                                </defs>
+                                <path d="M116 276 Q150 306 184 276 L184 360 L116 360 Z" fill="#fffdf9"/>
+                                <path d="M52 360 C55 314 78 286 112 279 L126 278 Q138 308 145 318 L145 360 L52 360 Z" fill="${oColor}" stroke="${oDark}" stroke-width="1.5"/>
+                                <path d="M248 360 C245 314 222 286 188 279 L174 278 Q162 308 155 318 L155 360 L248 360 Z" fill="${oColor}" stroke="${oDark}" stroke-width="1.5"/>
+                                <g clip-path="url(#charTweedClip)" stroke="${seamColor}" stroke-width="1.4" stroke-dasharray="4 3" opacity="0.65">
+                                    <line x1="60" y1="300" x2="240" y2="300"/><line x1="56" y1="316" x2="244" y2="316"/>
+                                    <line x1="54" y1="332" x2="246" y2="332"/><line x1="52" y1="348" x2="248" y2="348"/>
+                                    <line x1="88" y1="280" x2="88" y2="360"/><line x1="112" y1="278" x2="112" y2="360"/>
+                                    <line x1="188" y1="278" x2="188" y2="360"/><line x1="212" y1="280" x2="212" y2="360"/>
+                                </g>
+                                <path d="M126 279 Q138 309 145 319 L145 360" stroke="#e4c283" stroke-width="3.6" fill="none" stroke-linecap="round"/>
+                                <path d="M174 279 Q162 309 155 319 L155 360" stroke="#e4c283" stroke-width="3.6" fill="none" stroke-linecap="round"/>
+                                <circle cx="150" cy="322" r="4.2" fill="#fffaf2" stroke="#d4af6e" stroke-width="1.6"/>
+                                <circle cx="150" cy="339" r="4.2" fill="#fffaf2" stroke="#d4af6e" stroke-width="1.6"/>
+                                <circle cx="150" cy="355" r="4.2" fill="#fffaf2" stroke="#d4af6e" stroke-width="1.6"/>
+                                <rect x="86" y="330" width="34" height="6" rx="2" fill="${oLight}" stroke="#e4c283" stroke-width="1.5"/>
+                                <circle cx="103" cy="333" r="2.2" fill="#fffaf2" stroke="#d4af6e" stroke-width="1"/>
+                                <rect x="180" y="330" width="34" height="6" rx="2" fill="${oLight}" stroke="#e4c283" stroke-width="1.5"/>
+                                <circle cx="197" cy="333" r="2.2" fill="#fffaf2" stroke="#d4af6e" stroke-width="1"/>
+                            `;
+                            break;
+                        case 'suit':
+                            outfitMarkup = `
+                                <path d="M116 274 L184 274 L184 360 L116 360 Z" fill="#ffffff"/>
+                                <path d="M126 272 L150 292 L134 300 L118 282 Z" fill="#f7f9fc" stroke="#d8dee8" stroke-width="1"/>
+                                <path d="M174 272 L150 292 L166 300 L182 282 Z" fill="#f7f9fc" stroke="#d8dee8" stroke-width="1"/>
+                                <circle cx="150" cy="302" r="1.8" fill="#cbd5e1"/><circle cx="150" cy="318" r="1.8" fill="#cbd5e1"/>
+                                <path d="M50 360 C54 310 78 282 118 276 L150 340 L150 360 L50 360 Z" fill="${oColor}" stroke="${oDark}" stroke-width="1.5"/>
+                                <path d="M250 360 C246 310 222 282 182 276 L150 340 L150 360 L250 360 Z" fill="${oColor}" stroke="${oDark}" stroke-width="1.5"/>
+                                <path d="M118 276 L150 340 L132 332 L118 308 L104 294 Z" fill="${oLight}" stroke="${oDark}" stroke-width="1.3" stroke-linejoin="round"/>
+                                <path d="M182 276 L150 340 L168 332 L182 308 L196 294 Z" fill="${oLight}" stroke="${oDark}" stroke-width="1.3" stroke-linejoin="round"/>
+                                <path d="M74 298 Q66 325 66 358 M226 298 Q234 325 234 358" stroke="${seamColor}" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+                                <circle cx="150" cy="347" r="4.5" fill="${oDark}" stroke="#d4af6e" stroke-width="1.2"/>
+                            `;
+                            break;
+                        case 'offshoulder':
+                            outfitMarkup = `
+                                <path d="M74 360 C74 334 78 318 88 310 Q150 326 212 310 C222 318 226 334 226 360 Z" fill="${oColor}" stroke="${oDark}" stroke-width="1.4"/>
+                                <path d="M54 360 C55 332 62 314 78 312 Q90 322 86 338 L86 360 Z" fill="${oLight}" stroke="${oDark}" stroke-width="1.3"/>
+                                <path d="M246 360 C245 332 238 314 222 312 Q210 322 214 338 L214 360 Z" fill="${oLight}" stroke="${oDark}" stroke-width="1.3"/>
+                                <path d="M78 312 Q100 324 124 316 Q150 330 176 316 Q200 324 222 312 Q218 332 198 334 Q174 340 150 334 Q126 340 102 334 Q82 332 78 312 Z" fill="${oLight}" stroke="${oDark}" stroke-width="1.3" stroke-linejoin="round"/>
+                                <path d="M124 328 Q128 344 126 358 M150 334 L150 358 M176 328 Q172 344 174 358" stroke="${seamColor}" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+                            `;
+                            break;
+                        case 'cardigan':
+                            outfitMarkup = `
+                                <path d="M116 280 Q150 304 184 280 L184 360 L116 360 Z" fill="#fffdf9"/>
+                                <path d="M122 284 Q150 304 178 284" stroke="#e2d9d5" stroke-width="2" fill="none"/>
+                                <path d="M54 360 C56 314 80 286 116 280 L150 328 L150 360 L54 360 Z" fill="${oColor}" stroke="${oDark}" stroke-width="1.4"/>
+                                <path d="M246 360 C244 314 220 286 184 280 L150 328 L150 360 L246 360 Z" fill="${oColor}" stroke="${oDark}" stroke-width="1.4"/>
+                                <path d="M114 281 L150 330 L150 360 M186 281 L150 330 L150 360" stroke="${oDark}" stroke-width="5.5" fill="none" stroke-linecap="round" opacity="0.35"/>
+                                <path d="M88 308 Q84 334 86 358 M108 320 Q106 340 108 358 M192 320 Q194 340 192 358 M212 308 Q216 334 214 358" stroke="${seamColor}" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+                                <circle cx="150" cy="336" r="3.6" fill="#fffaf5" stroke="#d4b5a6" stroke-width="1.2"/>
+                                <circle cx="150" cy="352" r="3.6" fill="#fffaf5" stroke="#d4b5a6" stroke-width="1.2"/>
+                                <path d="M188 331 C186 326 179 327 180 333 C181 337 188 341 188 341 C188 341 195 337 196 333 C197 327 190 326 188 331 Z" fill="#f43f5e" stroke="#ffffff" stroke-width="1.1"/>
+                            `;
+                            break;
+                        case 'knit':
+                            outfitMarkup = `
+                                <path d="M54 360 C56 312 82 282 118 278 L150 320 L182 278 C218 282 244 312 246 360 Z" fill="${oColor}" stroke="${oDark}" stroke-width="1.5"/>
+                                <path d="M114 278 L150 324 L186 278" stroke="${oDark}" stroke-width="6.5" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.45"/>
+                                <path d="M116 279 L150 322 L184 279" stroke="${oLight}" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+                                <path d="M98 302 Q92 318 100 334 Q92 348 98 358 M116 308 Q122 324 114 340 Q122 350 116 358 M184 308 Q178 324 186 340 Q178 350 184 358 M202 302 Q208 318 200 334 Q208 348 202 358" stroke="${seamColor}" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+                                <path d="M150 326 L150 358" stroke="${seamColor}" stroke-width="1.4" stroke-dasharray="3 4" fill="none"/>
+                            `;
+                            break;
+                        default: {
+                            const ribbonMain = isDark ? '#f4b6c8' : (oColor === '#FFF9F6' ? '#f48fb1' : adjustColor(oColor, -0.22));
+                            const ribbonCenter = isDark ? '#f9a8d4' : '#ec4899';
+                            outfitMarkup = `
+                                <path d="M56 360 C58 318 82 292 106 289 Q150 318 194 289 C218 292 242 318 244 360 Z" fill="${oColor}" stroke="${oDark}" stroke-width="1.5"/>
+                                <path d="M106 291 Q122 308 136 303 Q150 314 164 303 Q178 308 194 291" stroke="#ffffff" stroke-width="4" fill="none" stroke-linecap="round" opacity="0.9"/>
+                                <path d="M150 314 L137 306 L140 322 Z M150 314 L163 306 L160 322 Z" fill="${ribbonMain}"/>
+                                <path d="M148 316 Q142 332 137 344 M152 316 Q158 332 163 344" stroke="${ribbonMain}" stroke-width="3" fill="none" stroke-linecap="round"/>
+                                <circle cx="150" cy="314" r="3.6" fill="${ribbonCenter}"/>
+                            `;
+                            break;
+                        }
+                    }
+
+                    let necklaceMarkup = '';
+                    if (state.necklace === 'pearl') {
+                        necklaceMarkup = `<g>
+                            <path d="M124 275 Q150 296 176 275" stroke="#e6d6cd" stroke-width="1.2" fill="none"/>
+                            <circle cx="127" cy="278" r="2.7" fill="#fffaf5" stroke="#d9c6bc" stroke-width="0.7"/>
+                            <circle cx="133" cy="283" r="2.9" fill="#fffaf5" stroke="#d9c6bc" stroke-width="0.7"/>
+                            <circle cx="141" cy="286.5" r="3.1" fill="#fffaf5" stroke="#d9c6bc" stroke-width="0.7"/>
+                            <circle cx="150" cy="287.8" r="3.5" fill="#fffaf5" stroke="#d9c6bc" stroke-width="0.8"/>
+                            <circle cx="159" cy="286.5" r="3.1" fill="#fffaf5" stroke="#d9c6bc" stroke-width="0.7"/>
+                            <circle cx="167" cy="283" r="2.9" fill="#fffaf5" stroke="#d9c6bc" stroke-width="0.7"/>
+                            <circle cx="173" cy="278" r="2.7" fill="#fffaf5" stroke="#d9c6bc" stroke-width="0.7"/>
+                        </g>`;
+                    } else if (state.necklace === 'gold') {
+                        necklaceMarkup = `<g>
+                            <path d="M126 274 Q150 301 174 274" stroke="#e2b969" stroke-width="1.6" fill="none"/>
+                            <path d="M150 292 L154 297 L150 302 L146 297 Z" fill="#fef08a" stroke="#c89643" stroke-width="1"/>
+                            <circle cx="149" cy="296" r="1.2" fill="#ffffff"/>
+                        </g>`;
+                    } else if (state.necklace === 'choker') {
+                        necklaceMarkup = `<g>
+                            <path d="M128 273 Q150 280 172 273" stroke="#2c2428" stroke-width="4.2" fill="none" stroke-linecap="round"/>
+                            <path d="M150 278 C148 275 144 276 145 279 C146 282 150 284 150 284 C150 284 154 282 155 279 C156 276 152 275 150 278 Z" fill="#f472b6" stroke="#ffffff" stroke-width="0.8"/>
+                        </g>`;
+                    }
+
+                    bodyEl.innerHTML = `
+                        <path d="M62 360 C64 312 88 272 130 266 L170 266 C212 272 236 312 238 360 Z" fill="${skin}"/>
+                        <path d="M130 218 L130 278 C130 294 170 294 170 278 L170 218 Z" fill="${skin}"/>
+                        <ellipse cx="150" cy="233" rx="22" ry="13" fill="${skinShadow}" opacity="0.7"/>
+                        <path d="M116 286 Q134 294 146 289 M184 286 Q166 294 154 289" stroke="${skinShadow}" stroke-width="1.6" fill="none" stroke-linecap="round" opacity="0.65"/>
+                        ${outfitMarkup}${necklaceMarkup}
+                    `;
+                }
+
+                // (3) 얼굴 & 귀
+                const faceEl = document.getElementById('char-face-layer');
+                if (faceEl) {
+                    faceEl.innerHTML = `
+                        <ellipse cx="90" cy="170" rx="11" ry="16" transform="rotate(-10 90 170)" fill="${skin}" stroke="${skinShadow}" stroke-width="1"/>
+                        <ellipse cx="91" cy="171" rx="5.5" ry="9" transform="rotate(-10 91 171)" fill="${skinShadow}" opacity="0.45"/>
+                        <ellipse cx="210" cy="170" rx="11" ry="16" transform="rotate(10 210 170)" fill="${skin}" stroke="${skinShadow}" stroke-width="1"/>
+                        <ellipse cx="209" cy="171" rx="5.5" ry="9" transform="rotate(10 209 171)" fill="${skinShadow}" opacity="0.45"/>
+                        <path d="M91 154 C91 96 116 74 150 74 C184 74 209 96 209 154 C209 204 180 237 150 239 C120 237 91 204 91 154 Z" fill="${skin}" stroke="${skinShadow}" stroke-width="1"/>
+                        <path d="M91 154 C91 96 116 74 150 74 C184 74 209 96 209 154 C209 204 180 237 150 239 C120 237 91 204 91 154 Z" fill="url(#charFaceLight)"/>
+                    `;
+                }
+
+                // (4) 블러셔
+                const blushEl = document.getElementById('char-blush-layer');
+                if (blushEl) {
+                    blushEl.innerHTML = (state.blushColor && state.blushColor !== 'transparent')
+                        ? `<g filter="url(#charBlushBlur)" opacity="0.54"><ellipse cx="114" cy="186" rx="19" ry="11" fill="${state.blushColor}"/><ellipse cx="186" cy="186" rx="19" ry="11" fill="${state.blushColor}"/></g>`
+                        : '';
+                }
+
+                // (5) 아이섀도우
+                const shadowEl = document.getElementById('char-eyeshadow-layer');
+                if (shadowEl) {
+                    shadowEl.innerHTML = (state.eyeshadowColor && state.eyeshadowColor !== 'transparent')
+                        ? `<g filter="url(#charShadowBlur)" opacity="0.62"><ellipse cx="122.5" cy="154" rx="20" ry="10" fill="${state.eyeshadowColor}"/><ellipse cx="177.5" cy="154" rx="20" ry="10" fill="${state.eyeshadowColor}"/></g>
+                           <g opacity="0.65"><circle cx="118" cy="150" r="1.2" fill="#ffffff"/><circle cx="127" cy="149" r="0.9" fill="#fff7cc"/><circle cx="173" cy="149" r="0.9" fill="#fff7cc"/><circle cx="182" cy="150" r="1.2" fill="#ffffff"/></g>`
+                        : '';
+                }
+
+                // (6) 눈 & 8종 아이라이너
+                const eyesEl = document.getElementById('char-eyes-layer');
+                if (eyesEl) {
+                    const irisDark = adjustColor(state.eyeColor, -0.22);
+                    const irisLight = adjustColor(state.eyeColor, 0.2);
+                    let linerL = '', linerR = '';
+                    switch (state.eyelinerStyle) {
+                        case 'cat':
+                            linerL = `<path d="M96 151.5 L107.5 160 C112 149 133 149 139 161" stroke="#1e171a" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M99 154 L107.5 162.5" stroke="#1e171a" stroke-width="1.8" stroke-linecap="round"/>`;
+                            linerR = `<path d="M204 151.5 L192.5 160 C188 149 167 149 161 161" stroke="#1e171a" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M201 154 L192.5 162.5" stroke="#1e171a" stroke-width="1.8" stroke-linecap="round"/>`;
+                            break;
+                        case 'puppy':
+                            linerL = `<path d="M100 166.5 Q104.5 163 108 158 C113 150 133 150 138.5 162" stroke="#3a2c2b" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+                            linerR = `<path d="M200 166.5 Q195.5 163 192 158 C187 150 167 150 161.5 162" stroke="#3a2c2b" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+                            break;
+                        case 'smoky':
+                            linerL = `<path d="M98 157 L106 161 C111 148 134 148 140 162" stroke="#1b1417" stroke-width="4.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M100 164 Q112 175 130 172" stroke="#33252a" stroke-width="2.4" fill="none" stroke-linecap="round" opacity="0.65"/>`;
+                            linerR = `<path d="M202 157 L194 161 C189 148 166 148 160 162" stroke="#1b1417" stroke-width="4.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M200 164 Q188 175 170 172" stroke="#33252a" stroke-width="2.4" fill="none" stroke-linecap="round" opacity="0.65"/>`;
+                            break;
+                        case 'double':
+                            linerL = `<path d="M96 151 L107.5 159.5 C112 149 133 149 139 161" stroke="#1c1518" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M98 160 L107 162.5" stroke="#1c1518" stroke-width="2.2" fill="none" stroke-linecap="round"/>`;
+                            linerR = `<path d="M204 151 L192.5 159.5 C188 149 167 149 161 161" stroke="#1c1518" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M202 160 L193 162.5" stroke="#1c1518" stroke-width="2.2" fill="none" stroke-linecap="round"/>`;
+                            break;
+                        case 'doll':
+                            linerL = `<path d="M104 161 C109 147.5 135 148 140 162" stroke="#241c1f" stroke-width="3.6" fill="none" stroke-linecap="round"/><path d="M109 154 L103 147 M116 150.5 L113 143 M124 149.5 L125 142 M132 152 L135 145" stroke="#241c1f" stroke-width="1.8" stroke-linecap="round"/><path d="M113 172 L111 176.5 M123 173 L123 177.5 M131 172 L133 176.5" stroke="#3d2d30" stroke-width="1.3" stroke-linecap="round" opacity="0.8"/>`;
+                            linerR = `<path d="M160 162 C165 148 191 147.5 196 161" stroke="#241c1f" stroke-width="3.6" fill="none" stroke-linecap="round"/><path d="M191 154 L197 147 M184 150.5 L187 143 M176 149.5 L175 142 M168 152 L165 145" stroke="#241c1f" stroke-width="1.8" stroke-linecap="round"/><path d="M169 172 L167 176.5 M177 173 L177 177.5 M187 172 L189 176.5" stroke="#3d2d30" stroke-width="1.3" stroke-linecap="round" opacity="0.8"/>`;
+                            break;
+                        case 'open':
+                            linerL = `<path d="M99 160.5 L107.5 160 C112 149.5 133 149.5 139 161.5" stroke="#2b1f22" stroke-width="2.8" fill="none" stroke-linecap="round"/><path d="M101 167 L116 172" stroke="#6c4944" stroke-width="2.2" fill="none" stroke-linecap="round" opacity="0.72"/><path d="M101 164 L106 164 L107 169 Z" fill="#6c4944" opacity="0.45"/>`;
+                            linerR = `<path d="M201 160.5 L192.5 160 C188 149.5 167 149.5 161 161.5" stroke="#2b1f22" stroke-width="2.8" fill="none" stroke-linecap="round"/><path d="M199 167 L184 172" stroke="#6c4944" stroke-width="2.2" fill="none" stroke-linecap="round" opacity="0.72"/><path d="M199 164 L194 164 L193 169 Z" fill="#6c4944" opacity="0.45"/>`;
+                            break;
+                        case 'none':
+                            linerL = `<path d="M107 161.5 C111 151.5 134 151.5 138 161.5" stroke="#4a3838" stroke-width="1.2" fill="none" stroke-linecap="round" opacity="0.5"/>`;
+                            linerR = `<path d="M162 161.5 C166 151.5 189 151.5 193 161.5" stroke="#4a3838" stroke-width="1.2" fill="none" stroke-linecap="round" opacity="0.5"/>`;
+                            break;
+                        default:
+                            linerL = `<path d="M104.5 162 C109 149.5 135 149.5 139 162" stroke="#2c2224" stroke-width="2.8" fill="none" stroke-linecap="round"/><path d="M107 156 L103 152 M113 152 L111 148" stroke="#2c2224" stroke-width="1.4" stroke-linecap="round"/>`;
+                            linerR = `<path d="M161 162 C165 149.5 191 149.5 195.5 162" stroke="#2c2224" stroke-width="2.8" fill="none" stroke-linecap="round"/><path d="M193 156 L197 152 M187 152 L189 148" stroke="#2c2224" stroke-width="1.4" stroke-linecap="round"/>`;
+                            break;
+                    }
+                    eyesEl.innerHTML = `
+                        <path d="M107 162 C111 150.5 134 150.5 138 162 C134 172.5 111 172.5 107 162 Z" fill="#ffffff"/>
+                        <path d="M162 162 C166 150.5 189 150.5 193 162 C189 172.5 166 172.5 162 162 Z" fill="#ffffff"/>
+                        <g clip-path="url(#charEyeClipL)">
+                            <circle cx="122.5" cy="161.5" r="9.8" fill="${irisDark}"/><circle cx="122.5" cy="161.5" r="8.1" fill="${state.eyeColor}"/>
+                            <ellipse cx="122.5" cy="165.5" rx="6.2" ry="3.6" fill="${irisLight}" opacity="0.65"/><circle cx="122.5" cy="161.5" r="4.3" fill="#181214"/>
+                            <circle cx="118.8" cy="157.8" r="2.7" fill="#ffffff"/><circle cx="126.2" cy="164.8" r="1.3" fill="#ffffff" opacity="0.9"/>
+                        </g>
+                        <g clip-path="url(#charEyeClipR)">
+                            <circle cx="177.5" cy="161.5" r="9.8" fill="${irisDark}"/><circle cx="177.5" cy="161.5" r="8.1" fill="${state.eyeColor}"/>
+                            <ellipse cx="177.5" cy="165.5" rx="6.2" ry="3.6" fill="${irisLight}" opacity="0.65"/><circle cx="177.5" cy="161.5" r="4.3" fill="#181214"/>
+                            <circle cx="173.8" cy="157.8" r="2.7" fill="#ffffff"/><circle cx="181.2" cy="164.8" r="1.3" fill="#ffffff" opacity="0.9"/>
+                        </g>
+                        ${linerL}${linerR}
+                        <path d="M113 175 Q122.5 178 132 175 M168 175 Q177.5 178 187 175" stroke="${skinShadow}" stroke-width="1.2" fill="none" opacity="0.55" stroke-linecap="round"/>
+                    `;
+                }
+
+                // (7) 눈썹
+                const browsEl = document.getElementById('char-brows-layer');
+                if (browsEl) {
+                    const shapes = {
+                        straight: ['M105 137 Q122 135 138 137', 'M162 137 Q178 135 195 137'],
+                        chic: ['M104 139 L126 131 L139 136', 'M161 136 L174 131 L196 139'],
+                        soft: ['M104 139 Q121 131 138 138', 'M162 138 Q179 131 196 139'],
+                        arch: ['M103 138 C112 130 128 130 139 136', 'M161 136 C172 130 188 130 197 138']
+                    };
+                    const [browL, browR] = shapes[state.eyebrowStyle] || shapes.arch;
+                    browsEl.innerHTML = `<path d="${browL}" stroke="${state.eyebrowColor}" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/><path d="${browR}" stroke="${state.eyebrowColor}" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>`;
+                }
+
+                // (8) 코
+                const noseEl = document.getElementById('char-nose-layer');
+                if (noseEl) {
+                    noseEl.innerHTML = `<path d="M149 170 L149 180" stroke="#ffffff" stroke-width="2" opacity="0.35" stroke-linecap="round"/><path d="M146.5 184 Q150 187.5 153.5 184" stroke="${skinShadow}" stroke-width="1.5" fill="none" stroke-linecap="round" opacity="0.85"/><circle cx="150" cy="182" r="1.4" fill="#ffffff" opacity="0.45"/>`;
+                }
+
+                // (9) 입술
+                const lipsEl = document.getElementById('char-lips-layer');
+                if (lipsEl) {
+                    const lip = state.lipColor;
+                    const lipDark = adjustColor(lip, -0.18);
+                    const lipSoft = adjustColor(lip, 0.25);
+                    if (state.lipStyle === 'gradient') {
+                        lipsEl.innerHTML = `<path d="M132 206 C137 199 146 199 150 202.5 C154 199 163 199 168 206 Q150 209.5 132 206 Z" fill="${lipSoft}"/><path d="M132 206 Q150 222 168 206 Q150 210 132 206 Z" fill="${lipSoft}"/><path d="M138 206 C142 202 147 202 150 204 C153 202 158 202 162 206 Q150 214.5 138 206 Z" fill="${lip}"/><path d="M135 206 Q150 208.5 165 206" stroke="${lipDark}" stroke-width="1.2" fill="none" stroke-linecap="round" opacity="0.8"/><ellipse cx="146" cy="211.5" rx="4" ry="1.4" fill="#ffffff" opacity="0.6"/>`;
+                    } else if (state.lipStyle === 'matte') {
+                        lipsEl.innerHTML = `<path d="M132 206 C137 198.5 146 198.5 150 202.2 C154 198.5 163 198.5 168 206 Q150 209.5 132 206 Z" fill="${lip}"/><path d="M132 206 Q150 222 168 206 Q150 209.8 132 206 Z" fill="${lip}"/><path d="M134 206 Q150 208.8 166 206" stroke="${lipDark}" stroke-width="1.4" fill="none" stroke-linecap="round" opacity="0.85"/>`;
+                    } else {
+                        lipsEl.innerHTML = `<path d="M132 206 C137 198.5 146 198.5 150 202.2 C154 198.5 163 198.5 168 206 Q150 209.5 132 206 Z" fill="${lip}"/><path d="M132 206 Q150 222 168 206 Q150 209.8 132 206 Z" fill="${lip}"/><path d="M134 206 Q150 208.8 166 206" stroke="${lipDark}" stroke-width="1.3" fill="none" stroke-linecap="round" opacity="0.85"/><ellipse cx="146.5" cy="212.5" rx="5.5" ry="2.1" fill="#ffffff" opacity="0.62"/><circle cx="155" cy="212.2" r="1.4" fill="#ffffff" opacity="0.7"/><path d="M142 202.5 Q145 201 148 203" stroke="#ffffff" stroke-width="1.2" fill="none" opacity="0.55" stroke-linecap="round"/>`;
+                    }
+                }
+
+                // (10) 앞머리
+                const hairFrontEl = document.getElementById('char-hair-front');
+                saveGame();
+                if (hairFrontEl) hairFrontEl.innerHTML = buildFrontHairSVG(hair, hairDark, hairLight, skinShadow, isShort, skin);
+
+                // (11) 악세사리
+                const accEl = document.getElementById('char-accessories-layer');
+                if (accEl) {
+                    const accMap = {
+                        earrings: `<g><line x1="88" y1="184" x2="88" y2="195" stroke="#e2be82" stroke-width="1.6"/><circle cx="88" cy="184" r="2.2" fill="#e2be82"/><circle cx="88" cy="199" r="5.5" fill="#fffaf5" stroke="#ebd4cc" stroke-width="1"/><circle cx="86.2" cy="197.2" r="1.7" fill="#ffffff"/><line x1="212" y1="184" x2="212" y2="195" stroke="#e2be82" stroke-width="1.6"/><circle cx="212" cy="184" r="2.2" fill="#e2be82"/><circle cx="212" cy="199" r="5.5" fill="#fffaf5" stroke="#ebd4cc" stroke-width="1"/><circle cx="210.2" cy="197.2" r="1.7" fill="#ffffff"/></g>`,
+                        clips: `<g transform="translate(96, 118) rotate(-18)"><rect x="-12" y="-2.5" width="24" height="4.5" rx="2" fill="#f7d58b" stroke="#c89e52" stroke-width="0.8"/><path d="M-8 0 C-10 -5 -3 -7 0 -2 C3 -7 10 -5 8 0 C6 4 0 8 0 8 C0 8 -6 4 -8 0 Z" transform="translate(-8, -2) scale(0.75)" fill="#f472b6" stroke="#db2777" stroke-width="0.8"/></g><g transform="translate(106, 104) rotate(-25)"><rect x="-10" y="-2" width="20" height="4" rx="2" fill="#fbcfe8" stroke="#ec4899" stroke-width="0.8"/><circle cx="-6" cy="0" r="3" fill="#fde047"/></g>`,
+                        headband: `<path d="M84 114 C94 62 206 62 216 114" stroke="#ec4899" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M84 114 C94 62 206 62 216 114" stroke="#f9a8d4" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.7"/><g transform="translate(192, 78) rotate(22)"><path d="M0 0 L-18 -11 L-16 11 Z" fill="#ec4899" stroke="#be185d" stroke-width="1"/><path d="M0 0 L18 -11 L16 11 Z" fill="#ec4899" stroke="#be185d" stroke-width="1"/><circle cx="0" cy="0" r="5" fill="#fbcfe8" stroke="#be185d" stroke-width="1"/></g>`,
+                        tiara: `<g transform="translate(0, 6)"><path d="M114 78 L122 58 L136 72 L150 48 L164 72 L178 58 L186 78 Z" fill="#f7d58b" stroke="#c89e52" stroke-width="1.6" stroke-linejoin="round"/><circle cx="150" cy="48" r="3.5" fill="#f472b6" stroke="#ffffff" stroke-width="1"/><circle cx="122" cy="58" r="2.6" fill="#bae6fd" stroke="#ffffff" stroke-width="0.8"/><circle cx="178" cy="58" r="2.6" fill="#bae6fd" stroke="#ffffff" stroke-width="0.8"/><circle cx="150" cy="69" r="3.2" fill="#f472b6"/></g>`,
+                        glasses: `<g><circle cx="122.5" cy="162" r="20.5" fill="#eef6ff" fill-opacity="0.16" stroke="#cfa15d" stroke-width="2.6"/><circle cx="177.5" cy="162" r="20.5" fill="#eef6ff" fill-opacity="0.16" stroke="#cfa15d" stroke-width="2.6"/><path d="M143 161 Q150 156 157 161" stroke="#cfa15d" stroke-width="2.6" fill="none"/><path d="M102 160 L90 158 M198 160 L210 158" stroke="#cfa15d" stroke-width="2.2" fill="none"/><path d="M111 151 L119 147 M166 151 L174 147" stroke="#ffffff" stroke-width="2" opacity="0.55" stroke-linecap="round"/></g>`,
+                        stickers: `<path d="M102 178 C99 174 94 176 96 181 C98 184 102 186 102 186 C102 186 106 184 108 181 C110 176 105 174 102 178 Z" fill="#f472b6"/><path d="M198 178 C195 174 190 176 192 181 C194 184 198 186 198 186 C198 186 202 184 204 181 C206 176 201 174 198 178 Z" fill="#f472b6"/><path d="M114 178 L115.5 181.5 L119 183 L115.5 184.5 L114 188 L112.5 184.5 L109 183 L112.5 181.5 Z" fill="#fde047"/><path d="M186 178 L187.5 181.5 L191 183 L187.5 184.5 L186 188 L184.5 184.5 L181 183 L184.5 181.5 Z" fill="#fde047"/>`
+                    };
+                    accEl.innerHTML = accMap[state.accessory] || '';
+                }
+            } catch (err) {
+                console.error('캐릭터 렌더링 오류:', err);
+                showToast('화면을 그리는 중 오류가 발생했어요.');
+            }
+        }
+
+        /* =========================================================
+           7. 모바일 파우치 탭 & 터치 친화적 옵션 렌더링
+        ========================================================= */
+        function switchTab(tab) {
+            haptic(8);
+            currentTab = tab;
+            // 만약 크게 보기(mini) 상태였다면 탭 선택 시 자동으로 파우치 다시 열기!
+            if (sheetMode === 'mini') applySheetMode('normal');
+
+            const labels = {
+                skin: '피부 19~25호 & 렌즈',
+                hair: '단발/장발 & 스타일링',
+                eye: '아이라이너 & 아이',
+                lip: '립 & 블러셔',
+                outfit: '옷 & 목걸이',
+                acc: '뷰티 악세사리'
+            };
+            const labelEl = document.getElementById('current-category-label');
+            if (labelEl) labelEl.textContent = labels[tab] || '메이크업';
+
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                if (btn.dataset.tab === tab) {
+                    btn.className = 'tab-btn py-1.5 px-0.5 rounded-xl text-[10px] font-bold transition flex flex-col items-center gap-0.5 tab-btn-active';
+                } else {
+                    btn.className = 'tab-btn py-1.5 px-0.5 rounded-xl text-[10px] font-bold transition flex flex-col items-center gap-0.5 text-[#7c5d55]';
+                }
+            });
+
+            renderOptions();
+            const container = document.getElementById('options-container');
+            if (container) container.scrollTop = 0;
+        }
+
+        function selectOption(stateKey, value, label) {
+            haptic(10);
+            if (stateKey === 'skinId') {
+                const obj = findById(MAKEUP_DATA.skinTones, value);
+                state.skinId = obj.id;
+                state.skinColor = obj.color;
+            } else if (stateKey === 'blushId') {
+                const obj = findById(MAKEUP_DATA.blushColors, value);
+                state.blushId = obj.id;
+                state.blushColor = obj.color;
+            } else if (stateKey === 'lipId') {
+                const obj = findById(MAKEUP_DATA.lipColors, value);
+                state.lipId = obj.id;
+                state.lipColor = obj.color;
+            } else {
+                state[stateKey] = value;
+            }
+
+            updateCharacterSVG();
+            renderOptions();
+            if (label) showToast(`${label} 적용 ✨`);
+        }
+
+        function buildColorSection(title, stateKey, items, valueField = 'color', colsClass = 'grid-cols-4', showSub = false) {
+            const buttons = items.map(item => {
+                const itemVal = item[valueField];
+                const isSelected = state[stateKey] === itemVal;
+                const isNone = item.color === 'transparent';
+                const swatchStyle = isNone
+                    ? 'background: repeating-linear-gradient(45deg, #f3e8e5, #f3e8e5 5px, #ffffff 5px, #ffffff 10px);'
+                    : `background-color: ${item.color};`;
+                return `
+                    <button type="button" onclick="selectOption('${stateKey}', '${itemVal}', '${item.name}')"
+                        class="min-h-[60px] flex flex-col items-center justify-center gap-1 p-1 rounded-xl active:scale-90 transition">
+                        <span class="w-10 h-10 rounded-full border-2 border-white shadow-md flex items-center justify-center text-sm transition ${isSelected ? 'swatch-active' : ''}"
+                              style="${swatchStyle}">${isNone ? '✕' : ''}</span>
+                        <span class="text-[10px] font-bold leading-tight text-center ${isSelected ? 'text-pink-600' : 'text-[#6e524b]'}">${item.name}</span>
+                        ${showSub && item.sub ? `<span class="text-[8.5px] text-[#9b7a71] -mt-0.5">${item.sub}</span>` : ''}
+                    </button>
+                `;
+            }).join('');
+
+            return `
+                <div class="bg-[#fff7f4] p-3 rounded-2xl border border-[#f2dfd6]">
+                    <h3 class="text-[11px] font-extrabold text-[#63443c] mb-2">${title}</h3>
+                    <div class="grid ${colsClass} gap-1.5">${buttons}</div>
+                </div>
+            `;
+        }
+
+        function buildHairLengthSection() {
+            const buttons = MAKEUP_DATA.hairLengths.map(item => {
+                const isSelected = state.hairLength === item.id;
+                return `
+                    <button type="button" onclick="selectOption('hairLength', '${item.id}', '${item.name}')"
+                        class="min-h-[56px] p-2.5 rounded-2xl border-2 border-[#ebd5cc] bg-white text-[#5c403a] font-bold flex items-center justify-center gap-2 active:scale-95 transition ${isSelected ? 'length-btn-active' : ''}">
+                        <span class="text-2xl leading-none">${item.icon}</span>
+                        <div class="text-left">
+                            <div class="text-sm font-extrabold leading-tight">${item.name}</div>
+                            <div class="text-[10px] font-medium ${isSelected ? 'text-pink-100' : 'text-[#9b7a71]'}">${item.desc}</div>
+                        </div>
+                    </button>
+                `;
+            }).join('');
+            return `
+                <div class="bg-[#fff7f4] p-3 rounded-2xl border border-[#f2dfd6]">
+                    <h3 class="text-[11px] font-extrabold text-[#63443c] mb-2">1단계 · 헤어 기장</h3>
+                    <div class="grid grid-cols-2 gap-2">${buttons}</div>
+                </div>
+            `;
+        }
+
+        function getEyelinerPreviewSVG(id) {
+            const paths = {
+                natural: `<path d="M12 18 Q24 9 36 18" stroke="#2c2224" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M14 15 L10 12" stroke="#2c2224" stroke-width="1.3" stroke-linecap="round"/>`,
+                cat: `<path d="M6 10 L14 17 Q24 9 36 18" stroke="#1e171a" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`,
+                puppy: `<path d="M7 22 Q11 19 14 16 Q24 9 36 18" stroke="#3a2c2b" stroke-width="2.7" fill="none" stroke-linecap="round"/>`,
+                smoky: `<path d="M7 15 L14 18 Q24 8 36 18" stroke="#1b1417" stroke-width="3.8" fill="none" stroke-linecap="round"/><path d="M9 21 Q18 27 30 24" stroke="#33252a" stroke-width="2" fill="none" opacity="0.65" stroke-linecap="round"/>`,
+                double: `<path d="M6 10 L14 17 Q24 9 36 18" stroke="#1c1518" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 19 L14 20" stroke="#1c1518" stroke-width="2" fill="none" stroke-linecap="round"/>`,
+                doll: `<path d="M12 18 Q24 8 36 18" stroke="#241c1f" stroke-width="3.1" fill="none" stroke-linecap="round"/><path d="M15 13 L11 8 M20 10 L19 5 M27 10 L28 5 M33 13 L37 8" stroke="#241c1f" stroke-width="1.5" stroke-linecap="round"/><path d="M18 23 L17 26 M24 24 L24 27 M30 23 L31 26" stroke="#3d2d30" stroke-width="1.2" stroke-linecap="round"/>`,
+                open: `<path d="M7 17 L14 17 Q24 9 36 18" stroke="#2b1f22" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M8 22 L20 25" stroke="#6c4944" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.8"/>`,
+                none: `<path d="M12 18 Q24 11 36 18" stroke="#9e8782" stroke-width="1.2" fill="none" stroke-dasharray="2 2" stroke-linecap="round"/>`
+            };
+            return `<svg viewBox="0 0 44 30" class="w-11 h-7"><ellipse cx="24" cy="18" rx="11" ry="6" fill="#ffffff" stroke="#e2d1cb" stroke-width="0.8"/><circle cx="24" cy="18" r="4.3" fill="#5d3a2e"/><circle cx="22.8" cy="16.8" r="1.2" fill="#ffffff"/>${paths[id] || ''}</svg>`;
+        }
+
+        function buildEyelinerSection() {
+            const buttons = MAKEUP_DATA.eyeliners.map(item => {
+                const isSelected = state.eyelinerStyle === item.id;
+                return `
+                    <button type="button" onclick="selectOption('eyelinerStyle', '${item.id}', '${item.name}')"
+                        class="min-h-[58px] p-1.5 rounded-2xl border-2 border-[#ebd5cc] bg-white text-[#5c403a] font-bold text-[10px] flex flex-col items-center justify-center gap-0.5 active:scale-95 transition ${isSelected ? 'card-active' : ''}">
+                        ${getEyelinerPreviewSVG(item.id)}
+                        <span>${item.name}</span>
+                    </button>
+                `;
+            }).join('');
+            return `
+                <div class="bg-[#fff7f4] p-3 rounded-2xl border border-[#f2dfd6]">
+                    <h3 class="text-[11px] font-extrabold text-[#63443c] mb-2">아이라이너 &amp; 속눈썹 (8종)</h3>
+                    <div class="grid grid-cols-4 gap-1.5">${buttons}</div>
+                </div>
+            `;
+        }
+
+        function buildCardSection(title, stateKey, items, colsClass = 'grid-cols-3') {
+            const buttons = items.map(item => {
+                const isSelected = state[stateKey] === item.id;
+                return `
+                    <button type="button" onclick="selectOption('${stateKey}', '${item.id}', '${item.name}')"
+                        class="min-h-[54px] p-2 rounded-2xl border-2 border-[#ebd5cc] bg-white text-[#5c403a] font-bold text-[11px] flex flex-col items-center justify-center gap-0.5 active:scale-95 transition ${isSelected ? 'card-active' : ''}">
+                        <span class="text-xl leading-none">${item.icon}</span>
+                        <span class="leading-tight text-center">${item.name}</span>
+                    </button>
+                `;
+            }).join('');
+            return `
+                <div class="bg-[#fff7f4] p-3 rounded-2xl border border-[#f2dfd6]">
+                    <h3 class="text-[11px] font-extrabold text-[#63443c] mb-2">${title}</h3>
+                    <div class="grid ${colsClass} gap-1.5">${buttons}</div>
+                </div>
+            `;
+        }
+
+        function renderOptions() {
+            const container = document.getElementById('options-container');
+            if (!container) return;
+            let html = '';
+            switch (currentTab) {
+                case 'skin':
+                    html += buildColorSection('피부 톤 (19호 ~ 25호)', 'skinId', MAKEUP_DATA.skinTones, 'id', 'grid-cols-4', true);
+                    html += buildColorSection('눈동자 / 컬러렌즈', 'eyeColor', MAKEUP_DATA.eyeColors, 'color', 'grid-cols-4');
+                    break;
+                case 'hair':
+                    html += buildHairLengthSection();
+                    html += buildCardSection(`2단계 · ${state.hairLength === 'short' ? '단발' : '장발'} 스타일링`, 'hairStyle', MAKEUP_DATA.hairStyles, 'grid-cols-3');
+                    html += buildCardSection('3단계 · 앞머리 스타일', 'bangsStyle', MAKEUP_DATA.bangsStyles, 'grid-cols-3');
+                    html += buildColorSection('헤어 컬러 염색', 'hairColor', MAKEUP_DATA.hairColors, 'color', 'grid-cols-4');
+                    break;
+                case 'eye':
+                    html += buildEyelinerSection();
+                    html += buildColorSection('아이섀도우 팔레트', 'eyeshadowColor', MAKEUP_DATA.eyeshadows, 'color', 'grid-cols-4');
+                    html += buildCardSection('눈썹 모양', 'eyebrowStyle', MAKEUP_DATA.eyebrowStyles, 'grid-cols-4');
+                    html += buildColorSection('눈썹 컬러', 'eyebrowColor', MAKEUP_DATA.eyebrowColors, 'color', 'grid-cols-5');
+                    break;
+                case 'lip':
+                    html += buildColorSection('립 컬러 (청담샵 시그니처)', 'lipId', MAKEUP_DATA.lipColors, 'id', 'grid-cols-3');
+                    html += buildCardSection('립 텍스처 스타일', 'lipStyle', MAKEUP_DATA.lipStyles, 'grid-cols-3');
+                    html += buildColorSection('블러셔 / 치크 컬러', 'blushId', MAKEUP_DATA.blushColors, 'id', 'grid-cols-3');
+                    break;
+                case 'outfit':
+                    html += buildCardSection('1단계 · 의상 디자인 (6종)', 'outfitStyle', MAKEUP_DATA.outfitStyles, 'grid-cols-3');
+                    html += buildColorSection('2단계 · 의상 컬러', 'outfitColor', MAKEUP_DATA.outfitColors, 'color', 'grid-cols-4');
+                    html += buildCardSection('목걸이 포인트', 'necklace', MAKEUP_DATA.necklaces, 'grid-cols-4');
+                    break;
+                case 'acc':
+                    html += buildCardSection('헤어 & 페이스 악세사리', 'accessory', MAKEUP_DATA.accessories, 'grid-cols-3');
+                    break;
+            }
+            container.innerHTML = html;
+        }
+
+        /* =========================================================
+           8. 평가 시스템 & 레시피 복사 기능 (execCommand 안전 복사)
+        ========================================================= */
+        function closeReviewOverlay() {
+            const ov = document.getElementById('review-overlay');
+            const station = document.getElementById('vanity-station');
+            if (ov) ov.classList.add('hidden');
+            if (station) station.classList.remove('celebrate-bulbs');
+        }
+
+        function evaluateMakeup() {
+            closeStoryDrawer();
+            const c = CUSTOMERS[customerIndex];
+            const t = c.target;
+            let total = 0;
+            const breakdown = [];
+
+            // 피부톤 (15점)
+            if (t.skinIds.includes(state.skinId)) {
+                total += 15;
+                breakdown.push({ label: '피부 톤', pts: '15/15', status: '완벽', detail: `${state.skinId}호 찰떡!` });
+            } else if (t.nearSkinIds.includes(state.skinId)) {
+                total += 9;
+                breakdown.push({ label: '피부 톤', pts: '9/15', status: '괜찮음', detail: `추천: ${t.skinIds[0]}호` });
+            } else {
+                total += 3;
+                breakdown.push({ label: '피부 톤', pts: '3/15', status: '아쉬움', detail: `추천: ${t.skinIds[0]}호` });
+            }
+
+            // 헤어 (20점)
+            let hairPts = 0;
+            const lenOk = state.hairLength === t.hairLength;
+            const styleOk = state.hairStyle === t.hairStyle;
+            hairPts += lenOk ? 8 : 0;
+            hairPts += styleOk ? 8 : 0;
+            hairPts += t.hairColors.includes(state.hairColor) ? 4 : 2;
+            total += hairPts;
+            const curLenName = state.hairLength === 'short' ? '단발' : '장발';
+            const targetLenName = t.hairLength === 'short' ? '단발' : '장발';
+            const targetStyleObj = findById(MAKEUP_DATA.hairStyles, t.hairStyle);
+            breakdown.push({
+                label: '헤어', pts: `${hairPts}/20`,
+                status: hairPts >= 18 ? '완벽' : (hairPts >= 10 ? '괜찮음' : '아쉬움'),
+                detail: lenOk && styleOk ? `${curLenName} ${targetStyleObj.name}!` : `추천: ${targetLenName} ${targetStyleObj.name}`
+            });
+
+            // 아이라인 & 섀도우 (15점)
+            const linerOk = t.eyeliners.includes(state.eyelinerStyle);
+            const eyePts = (linerOk ? 10 : 3) + (t.eyeshadows.includes(state.eyeshadowColor) ? 5 : 2);
+            total += eyePts;
+            breakdown.push({
+                label: '아이라인', pts: `${eyePts}/15`,
+                status: eyePts >= 13 ? '완벽' : (eyePts >= 9 ? '괜찮음' : '아쉬움'),
+                detail: linerOk ? '분위기 딱!' : `추천: ${findById(MAKEUP_DATA.eyeliners, t.eyeliners[0]).name}`
+            });
+
+            // 블러셔 (15점)
+            const recBlushName = findById(MAKEUP_DATA.blushColors, t.blushId).name;
+            const blushPts = state.blushId === t.blushId ? 15 : (t.altBlushIds.includes(state.blushId) ? 9 : 3);
+            total += blushPts;
+            breakdown.push({
+                label: '블러셔', pts: `${blushPts}/15`,
+                status: blushPts === 15 ? '완벽' : (blushPts >= 9 ? '괜찮음' : '아쉬움'),
+                detail: blushPts === 15 ? `${recBlushName} 성공!` : `추천: ${recBlushName}`
+            });
+
+            // 립 (15점)
+            const recLipName = findById(MAKEUP_DATA.lipColors, t.lipId).name;
+            const lipOk = state.lipId === t.lipId;
+            const lipPts = (lipOk ? 11 : 4) + (t.lipStyles.includes(state.lipStyle) ? 4 : 2);
+            total += lipPts;
+            breakdown.push({
+                label: '립', pts: `${lipPts}/15`,
+                status: lipPts >= 13 ? '완벽' : (lipPts >= 8 ? '괜찮음' : '아쉬움'),
+                detail: lipOk ? `${recLipName} 최고!` : `추천: ${recLipName}`
+            });
+
+            // 의상 (20점)
+            const outfitExact = state.outfitStyle === t.outfitStyle;
+            const outfitAlt = Array.isArray(t.altOutfitStyles) && t.altOutfitStyles.includes(state.outfitStyle);
+            const outfitColorOk = t.outfitColors.includes(state.outfitColor);
+            const outfitPts = (outfitExact ? 13 : (outfitAlt ? 9 : 4)) + (outfitColorOk ? 7 : 3);
+            total += outfitPts;
+            const recOutfitName = findById(MAKEUP_DATA.outfitStyles, t.outfitStyle).name;
+            breakdown.push({
+                label: '의상', pts: `${outfitPts}/20`,
+                status: outfitPts >= 18 ? '완벽' : (outfitPts >= 11 ? '괜찮음' : '아쉬움'),
+                detail: (outfitExact || outfitAlt) && outfitColorOk ? `${recOutfitName} 찰떡!` : `추천: ${recOutfitName}`
+            });
+
+            let stars = 1;
+            if (total >= 90) stars = 5;
+            else if (total >= 75) stars = 4;
+            else if (total >= 55) stars = 3;
+            else if (total >= 35) stars = 2;
+
+            ratingsMap[c.id] = Math.max(ratingsMap[c.id] || 0, stars);
+            updateStatsHUD();
+            renderCustomerCard();
+            saveGame();
+
+            haptic(stars >= 4 ? [25, 45, 25, 45, 40] : [20, 40, 20]);
+
+            document.getElementById('review-customer-badge').textContent = `${c.emoji} ${c.name} 손님 · ${c.tag}`;
+            document.getElementById('review-stars').textContent = '⭐'.repeat(stars) + '☆'.repeat(5 - stars);
+            document.getElementById('review-score-num').textContent = total;
+            document.getElementById('review-quote').textContent = stars >= 4
+                ? `“${c.perfectQuote}”` : (stars === 3 ? `“${c.goodQuote}”` : `“${c.lowQuote}”`);
+            document.getElementById('review-breakdown').innerHTML = breakdown.map(row => {
+                const colorCls = row.status === '완벽'
+                    ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                    : (row.status === '괜찮음' ? 'bg-amber-50 text-amber-700 border-amber-200' : 'bg-rose-50 text-rose-600 border-rose-200');
+                const icon = row.status === '완벽' ? '💖' : (row.status === '괜찮음' ? '✨' : '💡');
+                return `
+                    <div class="flex items-center justify-between px-3 py-1.5 rounded-xl border ${colorCls}">
+                        <span class="font-bold flex-none">${icon} ${row.label}</span>
+                        <span class="font-medium truncate mx-2">${row.detail}</span>
+                        <span class="font-extrabold flex-none">${row.pts}</span>
+                    </div>
+                `;
+            }).join('');
+
+            document.getElementById('review-overlay').classList.remove('hidden');
+            const sparkles = document.getElementById('sparkles-layer');
+            const station = document.getElementById('vanity-station');
+            if (sparkles) sparkles.setAttribute('opacity', stars >= 4 ? '1' : '0.45');
+            if (station && stars >= 4) station.classList.add('celebrate-bulbs');
+        }
+
+        function copyStyleRecipe() {
+            haptic(10);
+            try {
+                const c = CUSTOMERS[customerIndex];
+                const lenName = state.hairLength === 'short' ? '단발' : '장발';
+                const hairName = findById(MAKEUP_DATA.hairStyles, state.hairStyle).name;
+                const bangsName = findById(MAKEUP_DATA.bangsStyles, state.bangsStyle).name;
+                const linerName = findById(MAKEUP_DATA.eyeliners, state.eyelinerStyle).name;
+                const lipName = findById(MAKEUP_DATA.lipColors, state.lipId).name;
+                const blushName = findById(MAKEUP_DATA.blushColors, state.blushId).name;
+                const outfitName = findById(MAKEUP_DATA.outfitStyles, state.outfitStyle).name;
+
+                const text = `[청담샵 스타일 레시피] ${c.name}(${c.tag})\n• 피부: ${state.skinId}호\n• 헤어: ${lenName} ${hairName} (${bangsName})\n• 아이라인: ${linerName}\n• 립: ${lipName}\n• 블러셔: ${blushName}\n• 의상: ${outfitName}`;
+
+                const ta = document.createElement('textarea');
+                ta.value = text;
+                ta.setAttribute('readonly', '');
+                ta.style.position = 'fixed';
+                ta.style.left = '-9999px';
+                document.body.appendChild(ta);
+                ta.select();
+                const ok = document.execCommand('copy');
+                document.body.removeChild(ta);
+                showToast(ok ? '스타일 레시피가 복사되었어요! 📋' : '복사를 지원하지 않는 환경이에요.');
+            } catch (err) {
+                console.error('복사 실패:', err);
+                showToast('복사 중 문제가 발생했어요.');
+            }
+        }
+
+        /* =========================================================
+           9. 초기화 / 랜덤 꾸미기 / 앱 시작
+        ========================================================= */
+        function pickRandom(list) {
+            return list[Math.floor(Math.random() * list.length)];
+        }
+
+        function resetMakeup() {
+            haptic(12);
+            closeReviewOverlay();
+            loadCustomerBase(CUSTOMERS[customerIndex]);
+            const sparkles = document.getElementById('sparkles-layer');
+            if (sparkles) sparkles.setAttribute('opacity', '0.42');
+            updateCharacterSVG();
+            renderOptions();
+            showToast('처음 모습으로 되돌렸어요! 🫧');
+        }
+
+        function randomizeMakeup() {
+            haptic([12, 20, 12]);
+            closeReviewOverlay();
+            const rSkin = pickRandom(MAKEUP_DATA.skinTones);
+            const rBlush = pickRandom(MAKEUP_DATA.blushColors);
+            const rLip = pickRandom(MAKEUP_DATA.lipColors);
+            state = {
+                skinId: rSkin.id,
+                skinColor: rSkin.color,
+                eyeColor: pickRandom(MAKEUP_DATA.eyeColors).color,
+                hairLength: pickRandom(MAKEUP_DATA.hairLengths).id,
+                hairStyle: pickRandom(MAKEUP_DATA.hairStyles).id,
+                bangsStyle: pickRandom(MAKEUP_DATA.bangsStyles).id,
+                hairColor: pickRandom(MAKEUP_DATA.hairColors).color,
+                eyebrowStyle: pickRandom(MAKEUP_DATA.eyebrowStyles).id,
+                eyebrowColor: pickRandom(MAKEUP_DATA.eyebrowColors).color,
+                eyeshadowColor: pickRandom(MAKEUP_DATA.eyeshadows).color,
+                eyelinerStyle: pickRandom(MAKEUP_DATA.eyeliners).id,
+                lipId: rLip.id,
+                lipColor: rLip.color,
+                lipStyle: pickRandom(MAKEUP_DATA.lipStyles).id,
+                blushId: rBlush.id,
+                blushColor: rBlush.color,
+                outfitStyle: pickRandom(MAKEUP_DATA.outfitStyles).id,
+                outfitColor: pickRandom(MAKEUP_DATA.outfitColors).color,
+                necklace: pickRandom(MAKEUP_DATA.necklaces).id,
+                accessory: pickRandom(MAKEUP_DATA.accessories).id
+            };
+            updateCharacterSVG();
+            renderOptions();
+            showToast('랜덤 청담샵 스타일 완성! 🎲');
+        }
+
+        const SAVE_KEY = 'cheongdam-makeup-salon-v1';
+        function saveGame() {
+            try { localStorage.setItem(SAVE_KEY, JSON.stringify({ customerIndex, ratingsMap, state })); } catch (e) {}
+        }
+        function loadGame() {
+            loadCustomerBase(CUSTOMERS[0]);
+            try {
+                const d = JSON.parse(localStorage.getItem(SAVE_KEY));
+                if (!d || !CUSTOMERS[d.customerIndex]) return;
+                customerIndex = d.customerIndex;
+                CUSTOMERS.forEach(c => { const v = d.ratingsMap[c.id]; if (v >= 1 && v <= 5) ratingsMap[c.id] = v; });
+                loadCustomerBase(CUSTOMERS[customerIndex]);
+                Object.keys(state).forEach(k => { if (typeof d.state[k] === 'string') state[k] = d.state[k]; });
+            } catch (e) {}
+        }
+
+        function initMobileStudio() {
+            loadGame();
+            updateStatsHUD();
+            renderCustomerCard();
+            switchTab('skin');
+            updateCharacterSVG();
+            setupSheetGestures();
+            applySheetMode('normal');
+            window.addEventListener('resize', () => { if (sheetMode === 'normal') applySheetMode('normal'); });
+        }
+
+        window.addEventListener('DOMContentLoaded', initMobileStudio);
+    if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+</script>
+</body>
+</html>

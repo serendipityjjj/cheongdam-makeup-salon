@@ -1,0 +1,25 @@
+{
+  "name": "청담샵",
+  "short_name": "청담샵",
+  "description": "손님 사연을 듣고 메이크업, 헤어, 옷을 맞춰 주는 살롱 게임",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fbf1ed",
+  "theme_color": "#fbf1ed",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
